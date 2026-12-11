@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="btn-row" style="justify-content: center">
 <?php if ( aaf_entries_open() ) : ?>
           <?php aaf_entry_buttons( 'btn btn-red', 'btn btn-red' ); ?>
-          <a class="btn btn-cream-ghost" href="#rules">Read the 2026–27 rules</a>
+          <a class="w-down" href="#rules">Read the 2026–27 rules <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
 <?php else : ?>
           <a class="btn btn-red" href="#rules">Read the 2026–27 rules</a>
           <a class="btn btn-cream-ghost" href="#sponsor">Sponsor the show</a>

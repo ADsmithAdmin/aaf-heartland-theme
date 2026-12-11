@@ -260,6 +260,15 @@
 }
 .w-hero-inner { position: relative; z-index: 6; display: grid; justify-items: center; gap: 1.5rem; text-align: center; max-width: 780px; }
 .w-hero-inner .btn-row { margin-bottom: clamp(4rem, 2rem + 4vw, 5.5rem); } /* breathing room before the table, clouds and ticker */
+/* "Read the rules": a text link on its own line, centred under the entry buttons */
+.w-down {
+  flex-basis: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 0.45rem;
+  margin-top: 0.35rem; padding: 0.4rem 0; color: var(--w-cream); font-weight: 600; font-size: 1rem;
+  text-decoration: none; text-shadow: 0 1px 10px rgb(31 42 68 / 0.45);
+}
+.w-down svg { width: 18px; height: 18px; flex: none; transition: transform 0.2s ease; }
+.w-down:hover { color: #fff; }
+.w-down:hover svg { transform: translateY(3px); }
 .w-title { margin: 0; line-height: 0; }
 .lockup { width: min(600px, 84vw); height: auto; overflow: visible; filter: drop-shadow(0 10px 26px rgb(18 22 52 / 0.35)) drop-shadow(0 0 0 transparent); } /* the empty second shadow keeps Safari from handing this one to the GPU, where it can be cut off while scrolling */
 .lk-lets, .lk-make, .lk-it, .lk-sub { fill: var(--w-cream); }
