@@ -45,6 +45,8 @@ if ( ! defined( 'ABSPATH' ) ) {
             <p style="color: var(--muted)">All fields are required unless marked optional.</p>
           </div>
 
+          <p class="form-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></svg><span>Clicking <strong>Send message</strong> opens your email app with your message ready to go. Just press send there. No email app? Write to us at <a href="mailto:<?php echo esc_attr( aaf_email() ); ?>"><?php echo esc_html( aaf_email() ); ?></a>.</span></p>
+
           <div class="form-grid">
             <div class="field">
               <label for="cf-name">Name</label>
