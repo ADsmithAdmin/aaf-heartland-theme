@@ -2,11 +2,11 @@
 /**
  * Theme updates from GitHub.
  *
- * Each new version of the theme is pushed to GitHub with a version tag (v1.2.24 and
- * so on). This reads the version in style.css on GitHub a few times a day; when it is
+ * The main branch of the GitHub repository always holds the newest finished version
+ * of the theme. This reads the version in its style.css a few times a day; when it is
  * newer than the one installed, WordPress shows "Update available" for the theme in
- * Dashboard > Updates and Appearance > Themes, like any other theme, and installs the
- * matching tag's zip. Updating keeps all Customizer settings and members, as
+ * Dashboard > Updates and Appearance > Themes, like any other theme, and installs
+ * GitHub's zip of the branch. Updating keeps all Customizer settings and members, as
  * uploading the zip does.
  *
  * @package AAF_Heartland
@@ -50,8 +50,8 @@ function aaf_update_latest_release() {
 		if ( false !== strpos( $head, 'Theme Name: AAF Heartland' ) && preg_match( '/^[ \t\/*#@]*Version:\s*(\d+(?:\.\d+)*)\s*$/mi', $head, $m ) ) {
 			$release = array(
 				'version' => $m[1],
-				'package' => 'https://github.com/' . AAF_UPDATE_REPO . '/archive/refs/tags/v' . $m[1] . '.zip',
-				'url'     => 'https://github.com/' . AAF_UPDATE_REPO . '/commits/v' . $m[1],
+				'package' => 'https://github.com/' . AAF_UPDATE_REPO . '/archive/refs/heads/main.zip',
+				'url'     => 'https://github.com/' . AAF_UPDATE_REPO . '/commits/main',
 			);
 		}
 	}
@@ -122,10 +122,10 @@ add_action(
 );
 
 /**
- * GitHub's zips unpack to a folder named after the repository and version
- * (aaf-heartland-theme-1.2.24). Rename it to the theme's own folder, so WordPress
- * updates this theme instead of installing a second copy. This also covers an older
- * version's zip downloaded from GitHub and uploaded by hand.
+ * GitHub's zips unpack to a folder named after the repository and branch
+ * (aaf-heartland-theme-main). Rename it to the theme's own folder, so WordPress
+ * updates this theme instead of installing a second copy. This also covers a zip
+ * downloaded from GitHub and uploaded by hand.
  *
  * @param string|WP_Error $source        Unpacked folder.
  * @param string          $remote_source Its parent (WordPress's working folder).

@@ -191,8 +191,8 @@ lists.
 ## Updates
 
 The theme updates itself from GitHub, like themes from the WordPress directory do.
-The code lives at https://github.com/ADsmithAdmin/aaf-heartland-theme, and each new
-version is tagged there (v1.2.24 and so on, listed under **Tags**).
+The code lives at https://github.com/ADsmithAdmin/aaf-heartland-theme; its main
+branch always holds the newest finished version.
 
 - WordPress checks a few times a day. When a newer version is out, **Dashboard >
   Updates** and **Appearance > Themes** show "Update available": click **Update now**.
@@ -201,10 +201,8 @@ version is tagged there (v1.2.24 and so on, listed under **Tags**).
   the zip by hand.
 - Optional: on Appearance > Themes, open the theme and choose **Enable auto-updates**
   to have WordPress install new versions on its own.
-- To go back to an earlier version, open **Tags** on GitHub, download that version's
-  **zip**, and upload it (Appearance > Themes > Add New Theme > Upload Theme > Replace
-  current with uploaded). The theme recognises GitHub's zips and installs them in
-  its own folder.
+- Every version stays in the repository's history (**Commits**), so an earlier one
+  can always be put back as a new update.
 - To turn update checks off, add `define( 'AAF_UPDATE_REPO', '' );` to wp-config.php.
 
 ## Speed
