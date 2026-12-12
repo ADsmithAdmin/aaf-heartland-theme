@@ -444,8 +444,10 @@
   color: var(--w-cream);
   overflow: hidden;
 }
-/* --pb: room under the mirrors (the next section's torn edge takes 30px of it) */
-.w-rounds { --pb: 3.5rem; padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) var(--pb); }
+/* --pb: room under the mirrors (the next section's torn edge takes 30px of it). The
+   extra 2.3vw is about how much further her artwork runs below her box (5.6% of her
+   width), so the section can end that much lower and she still runs past its edge. */
+.w-rounds { --pb: calc(3.5rem + clamp(14px, 2.3vw, 35px)); padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) var(--pb); }
 /* One grid: heading top-left, the muse down the right from the top of the section
    through its bottom edge, the mirrors along the bottom in front of her body. She is
    usually the tallest thing here, so her height sets the section's. */
@@ -465,10 +467,10 @@
   /* reach from the column to the viewport's right edge, plus a little extra so the
      artwork's cut right side is always off-screen, even while it sways */
   --bleed: calc(max(var(--gutter), (100vw - 1180px) / 2) + 24px);
-  /* and down through the section's bottom padding and past its edge, further than her
-     sway ever lifts her, so the artwork's flat bottom stays hidden */
-  --sink: 12px;
-  position: relative; margin-right: calc(-1 * var(--bleed)); margin-bottom: calc(-1 * (var(--pb) + var(--sink)));
+  /* and down past the section's bottom edge: her box ends 3.5rem + 12px below the
+     mirrors and her dress carries on below that, so the artwork's flat bottom is always
+     at least 12px past the edge (more than her sway ever lifts her) */
+  position: relative; margin-right: calc(-1 * var(--bleed)); margin-bottom: calc(-3.5rem - 12px);
   pointer-events: none;
 }
 /* her scroll drift only ever takes her down (a little), never up off the section's edge */
