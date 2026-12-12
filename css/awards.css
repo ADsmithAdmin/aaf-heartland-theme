@@ -445,9 +445,11 @@
   color: var(--w-cream);
   overflow: hidden;
 }
-.w-rounds { padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) clamp(4.5rem, 2rem + 7vw, 8.5rem); }
-/* One grid: heading top-left, the muse down the right, the mirrors along the bottom
-   overlapping her lower half */
+/* --pb: room under the mirrors (the next section's torn edge takes 30px of it) */
+.w-rounds { --pb: 3.5rem; padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) var(--pb); }
+/* One grid: heading top-left, the muse down the right from the top of the section
+   through its bottom edge, the mirrors along the bottom in front of her body. She is
+   usually the tallest thing here, so her height sets the section's. */
 .w-rounds .w-wrap {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); grid-template-rows: auto auto;
   column-gap: clamp(3rem, 1rem + 9vw, 10rem);
@@ -458,38 +460,42 @@
 .l-doily { top: 38%; left: -16%; width: clamp(340px, 46vw, 680px); --z: 0; opacity: 0.5; }
 .l-doily img { animation: spin 140s linear infinite; }
 
-/* The mirror-faced muse, bleeding off the page's right edge */
+/* The mirror-faced muse, bleeding off the page's right edge and the section's bottom */
 .muse {
-  grid-column: 2; grid-row: 1 / span 2; align-self: start; z-index: 0;
+  grid-column: 2; grid-row: 1 / span 2; align-self: end; z-index: 0;
   /* reach from the column to the viewport's right edge, plus a little extra so the
      artwork's cut right side is always off-screen, even while it sways */
   --bleed: calc(max(var(--gutter), (100vw - 1180px) / 2) + 24px);
-  position: relative; margin-right: calc(-1 * var(--bleed));
+  /* and down through the section's bottom padding and past its edge, further than her
+     sway ever lifts her, so the artwork's flat bottom stays hidden */
+  --sink: 12px;
+  position: relative; margin-right: calc(-1 * var(--bleed)); margin-bottom: calc(-1 * (var(--pb) + var(--sink)));
   pointer-events: none;
 }
-.muse-move { translate: var(--px, 0px) var(--py, 0px); }
+/* her scroll drift only ever takes her down (a little), never up off the section's edge */
+.muse-move { translate: var(--px, 0px) clamp(0px, var(--py, 0px), 1.5rem); }
 /* On big screens she'd keep growing with the window and push the mirrors far below
    the heading: she stops at 660px wide (her size on a screen about 1550px wide) and
    stays against the window's right edge. */
 .muse { width: min(calc(100% + var(--bleed)), 660px); justify-self: end; }
-.muse-fig { position: relative; aspect-ratio: 1000 / 1173; }
+/* the box is her body as the artwork has it; the rebuilt elbow (and its shadow) hang
+   out to the left of it */
+.muse-fig { position: relative; aspect-ratio: 1100 / 1291; }
 .muse-sway { position: absolute; inset: 0; transform-origin: 62% 100%; animation: muse-sway 9s ease-in-out infinite; }
 .muse-img {
-  /* her soft left and bottom edges and her shadow are painted into the image */
-  display: block; width: 100%; height: auto;
+  /* her shadow is painted into the image */
+  display: block; max-width: none; width: 122.456%; height: auto; margin-left: -22.456%;
 }
 .muse-sheen { /* light sweeping across the mirror over her face */
   position: absolute; left: 45.6%; top: 9.05%; width: 32%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none;
   mix-blend-mode: screen;
 }
 .muse-sheen::before { background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.6) 45%, transparent 55%); animation: sheen 6.5s 0.8s ease-in-out infinite; }
-.muse-cloud { position: absolute; max-width: none; height: auto; pointer-events: none; }
-.c-arm   { width: 44%; left: -17%; top: 17.5%; animation: drift 26s ease-in-out infinite alternate; }
-.c-bank1 { width: 66%; left: 18%; top: 79%; animation: drift 34s ease-in-out infinite alternate-reverse; }
-.c-bank2 { width: 70%; left: 56%; top: 76%; transform: scaleX(-1); animation: drift 40s ease-in-out infinite alternate; }
 .w-rounds .rounds {
   grid-column: 1 / -1; grid-row: 2; align-self: end; z-index: 1;
-  width: min(100%, 1060px); margin: 0 0 0 clamp(-2.5rem, -2.5vw, 0px);
+  /* 80vw: on narrower desktops the mirrors stay small enough to leave her face and
+     elbow in view above them */
+  width: min(100%, 1060px, 80vw); margin: 0 0 0 clamp(-2.5rem, -2.5vw, 0px);
   gap: clamp(0.75rem, 1.6vw, 1.5rem);
 }
 .l-sugar { bottom: 8%; right: 10%; width: clamp(60px, 7vw, 100px); --z: 2; }
@@ -530,6 +536,15 @@
   .mirror-in { width: 76cqw; gap: 1.2cqw; }
   .mirror .num { font-size: 15cqw; }
   .mirror p { font-size: max(4.95cqw, 0.76rem); line-height: 1.34; }
+}
+/* Tablets: beside the heading she'd be too small to clear the mirrors, so the heading
+   takes the top and she rises behind the mirrors below it, arms up, running off the
+   bottom of the section. */
+@media (min-width: 721px) and (max-width: 960px) {
+  .w-rounds .w-wrap { grid-template-columns: minmax(0, 1fr); }
+  .w-rounds .w-head { padding-bottom: 0; }
+  .muse { grid-column: 1; grid-row: 2 / span 2; width: calc(56% + var(--bleed)); }
+  .w-rounds .rounds { grid-row: 3; width: 100%; }
 }
 
 /* =====================================================================
@@ -969,7 +984,9 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
   .rules-docs { grid-column: 1; grid-row: 2; width: 100%; margin-top: calc(var(--w) * -0.08); }
   .w-rounds .w-wrap { grid-template-columns: minmax(0, 1fr); }
   .w-rounds .w-head { grid-row: auto; padding-bottom: 0.5rem; }
-  .muse { grid-column: 1; grid-row: auto; width: 84%; justify-self: end; margin-bottom: -12%; }
+  /* she comes last, rising out of the bottom of the section; the top of her hair tucks
+     under the last mirror (which sits to the left), clear of her face */
+  .muse { grid-column: 1; grid-row: 3; width: 84%; justify-self: end; margin-top: calc(min(292px, 79vw) * -0.16); }
   .w-rounds .rounds { grid-column: 1; grid-row: auto; width: 100%; margin-left: 0; }
   .rounds { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
   .round, .round:nth-child(1), .round:nth-child(2) { --size: min(292px, 79vw); width: 100%; }

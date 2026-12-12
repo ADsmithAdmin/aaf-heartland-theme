@@ -97,18 +97,15 @@ if ( ! defined( 'ABSPATH' ) ) {
             <h2 id="path-title" class="w-h2">Win here, then keep going.</h2>
             <p class="w-lead">The American Advertising Awards run in three rounds. Everything starts with the local competition right here.</p>
           </div>
-          <!-- The mirror-faced muse from poster three. Her outstretched arm and the hem of
-               her dress are cut off in the artwork, so both disappear into clouds. -->
+          <!-- The mirror-faced muse from poster three, whole arm and all. The artwork stops
+               flat below her waist, so she always runs off the bottom of the section. -->
           <div class="muse" aria-hidden="true">
-            <div class="muse-move" data-depth="-0.18">
+            <div class="muse-move" data-depth="-0.1">
               <div class="muse-fig">
                 <div class="muse-sway">
-                  <img class="muse-img" src="<?php echo esc_url( aaf_asset( 'assets/weird/mirror-muse-soft.webp' ) ); ?>" alt="" width="1000" height="1173" loading="lazy">
+                  <img class="muse-img" src="<?php echo esc_url( aaf_asset( 'assets/weird/mirror-muse-full.webp' ) ); ?>" alt="" width="1347" height="1291" loading="lazy">
                   <span class="muse-sheen"></span>
                 </div>
-                <img class="muse-cloud c-arm" src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627" loading="lazy">
-                <img class="muse-cloud c-bank1" src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627" loading="lazy">
-                <img class="muse-cloud c-bank2" src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627" loading="lazy">
               </div>
             </div>
           </div>
