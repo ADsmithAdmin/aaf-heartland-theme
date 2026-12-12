@@ -358,8 +358,7 @@
 .l-moon2 img { animation: spin 90s linear infinite; border-radius: 50%; }
 .l-sky1    { --w: clamp(260px, 32vw, 520px); bottom: 14%; left: calc(var(--w) * -0.11); width: var(--w); --z: 2; opacity: 0.95; }
 .l-sky1 img { transform: scaleX(-1); } /* flipped: the cloud's soft, faded side (11% of its width) ends right at the screen edge */
-.l-sky2    { bottom: -6%; right: -8%; width: clamp(300px, 40vw, 640px); --z: 2; }
-.l-sky1 img, .l-sky2 img { animation: drift 40s ease-in-out infinite alternate; }
+.l-sky1 img { animation: drift 40s ease-in-out infinite alternate; }
 .l-tv      { bottom: 4%; left: 4%; width: clamp(150px, 17vw, 260px); --z: 6; }
 
 .tv { position: relative; animation: tv-wobble 7s ease-in-out infinite; transform-origin: 50% 100%; }

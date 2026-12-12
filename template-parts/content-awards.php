@@ -56,7 +56,6 @@ if ( ! defined( 'ABSPATH' ) ) {
       <div class="layer l-moon2" data-depth="0.6" aria-hidden="true"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/sugar.webp' ) ); ?>" alt="" width="265" height="259"></div>
       <div class="layer l-cow" data-depth="0.35" aria-hidden="true"><div class="bob"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/cow-shadow.webp' ) ); ?>" alt="" width="582" height="891"><img class="puff" src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627"></div></div>
       <div class="layer l-sky1" data-depth="0.4" aria-hidden="true"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627"></div>
-      <div class="layer l-sky2" data-depth="-0.4" aria-hidden="true"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627"></div>
       <div class="layer l-tv" data-depth="-0.3" aria-hidden="true">
         <div class="tv"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/tv-shadow.webp' ) ); ?>" alt="" width="672" height="930"><span class="tv-screen"></span><span class="tv-glow"></span></div>
       </div>
