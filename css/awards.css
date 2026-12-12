@@ -468,6 +468,10 @@
   pointer-events: none;
 }
 .muse-move { translate: var(--px, 0px) var(--py, 0px); }
+/* On big screens she'd keep growing with the window and push the mirrors far below
+   the heading: she stops at 660px wide (her size on a screen about 1550px wide) and
+   stays against the window's right edge. */
+.muse { width: min(calc(100% + var(--bleed)), 660px); justify-self: end; }
 .muse-fig { position: relative; aspect-ratio: 1000 / 1173; }
 .muse-sway { position: absolute; inset: 0; transform-origin: 62% 100%; animation: muse-sway 9s ease-in-out infinite; }
 .muse-img {
@@ -485,7 +489,7 @@
 .c-bank2 { width: 70%; left: 56%; top: 76%; transform: scaleX(-1); animation: drift 40s ease-in-out infinite alternate; }
 .w-rounds .rounds {
   grid-column: 1 / -1; grid-row: 2; align-self: end; z-index: 1;
-  width: min(100%, 940px); margin: 0 0 0 clamp(-2.5rem, -2.5vw, 0px);
+  width: min(100%, 1060px); margin: 0 0 0 clamp(-2.5rem, -2.5vw, 0px);
   gap: clamp(0.75rem, 1.6vw, 1.5rem);
 }
 .l-sugar { bottom: 8%; right: 10%; width: clamp(60px, 7vw, 100px); --z: 2; }
@@ -493,12 +497,13 @@
 
 .rounds { list-style: none; margin: clamp(3rem, 2rem + 3vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); align-items: end; counter-reset: none; position: relative; }
 .round { --size: 100%; display: grid; justify-items: center; }
-.round:nth-child(1) { --size: 88%; }
-.round:nth-child(2) { --size: 94%; }
+/* Each mirror is a true circle at any size: it sizes its own text (cqw = 1% of the
+   mirror's width), so the words always fit inside and never stretch it into an oval. */
 .mirror {
+  container-type: inline-size;
   position: relative; width: var(--size); aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center; text-align: center;
-  padding: 15% 13%;
+  padding: 0;
   color: var(--w-ink);
   border: clamp(8px, 1vw, 12px) solid transparent;
   background:
@@ -517,10 +522,15 @@
 }
 .round:nth-child(2) .mirror { --sd: 1.2s; }
 .round:nth-child(3) .mirror { --sd: 2.4s; }
-.mirror-in { display: grid; gap: 0.45rem; justify-items: center; position: relative; z-index: 1; }
-.mirror .num { font-family: var(--f-script); color: var(--w-red); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); line-height: 0.7; }
-.mirror h3 { margin: 0; font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); letter-spacing: 0.02em; }
-.mirror p { margin: 0; font-size: clamp(0.86rem, 0.8rem + 0.25vw, 0.98rem); line-height: 1.45; color: rgb(31 42 68 / 0.86); }
+.mirror-in { display: grid; gap: 1.8cqw; justify-items: center; width: 72cqw; position: relative; z-index: 1; }
+.mirror .num { font-family: var(--f-script); color: var(--w-red); font-size: 17cqw; line-height: 0.7; }
+.mirror h3 { margin: 0; font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: 9.6cqw; letter-spacing: 0.02em; }
+.mirror p { margin: 0; font-size: max(4.95cqw, 0.8rem); line-height: 1.42; color: rgb(31 42 68 / 0.86); } /* never smaller than 12.8px */
+@media (min-width: 721px) and (max-width: 820px) { /* three small mirrors side by side on tablets */
+  .mirror-in { width: 76cqw; gap: 1.2cqw; }
+  .mirror .num { font-size: 15cqw; }
+  .mirror p { font-size: max(4.95cqw, 0.76rem); line-height: 1.34; }
+}
 
 /* =====================================================================
    4. RULES: documents taped up at night (a deep dusk, darker than the mocha
@@ -963,11 +973,10 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
   .w-rounds .rounds { grid-column: 1; grid-row: auto; width: 100%; margin-left: 0; }
   .rounds { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
   .round, .round:nth-child(1), .round:nth-child(2) { --size: min(292px, 79vw); width: 100%; }
-  .mirror { padding: 12% 10%; }
-  .mirror .num { font-size: 2.1rem; }
-  .mirror h3 { font-size: 1.25rem; }
-  .mirror p { font-size: 0.8rem; line-height: 1.38; }
-  .mirror-in { gap: 0.3rem; }
+  .mirror .num { font-size: 11.5cqw; }
+  .mirror h3 { font-size: 7cqw; }
+  .mirror p { font-size: max(4.5cqw, 0.8rem); line-height: 1.38; }
+  .mirror-in { gap: 1.1cqw; width: 72cqw; }
   /* stagger left/right and overlap a little, so three mirrors don't make a tall column */
   .w-rounds .rounds { gap: 0; }
   .round:nth-child(odd) { justify-items: start; }
