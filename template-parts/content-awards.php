@@ -103,7 +103,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <div class="muse-move" data-depth="-0.1">
               <div class="muse-fig">
                 <div class="muse-sway">
-                  <img class="muse-img" src="<?php echo esc_url( aaf_asset( 'assets/weird/mirror-muse-full.webp' ) ); ?>" alt="" width="1347" height="1291" loading="lazy">
+                  <img class="muse-img" src="<?php echo esc_url( aaf_asset( 'assets/weird/mirror-muse-whole.webp' ) ); ?>" alt="" width="1457" height="1353" loading="lazy">
                   <span class="muse-sheen"></span>
                 </div>
               </div>

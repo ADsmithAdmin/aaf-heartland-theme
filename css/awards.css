@@ -478,13 +478,13 @@
    the heading: she stops at 660px wide (her size on a screen about 1550px wide) and
    stays against the window's right edge. */
 .muse { width: min(calc(100% + var(--bleed)), 660px); justify-self: end; }
-/* the box is her body as the artwork has it; the rebuilt elbow (and its shadow) hang
-   out to the left of it */
+/* the box is her body from the mirror to just below her waist; her elbow and the
+   rest of her raised arms hang out either side of it, and her dress runs on below */
 .muse-fig { position: relative; aspect-ratio: 1100 / 1291; }
 .muse-sway { position: absolute; inset: 0; transform-origin: 62% 100%; animation: muse-sway 9s ease-in-out infinite; }
 .muse-img {
   /* her shadow is painted into the image */
-  display: block; max-width: none; width: 122.456%; height: auto; margin-left: -22.456%;
+  display: block; max-width: none; width: 132.455%; height: auto; margin-left: -20.875%;
 }
 .muse-sheen { /* light sweeping across the mirror over her face */
   position: absolute; left: 45.6%; top: 9.05%; width: 32%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none;
