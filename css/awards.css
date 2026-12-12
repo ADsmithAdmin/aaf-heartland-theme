@@ -729,22 +729,68 @@
   box-shadow: 0 6px 10px rgb(0 0 0 / 0.45);
 }
 
-.polaroids { position: relative; margin-top: clamp(4rem, 3rem + 4vw, 6rem); }
-.polaroids h3 { margin: 0 0 1.6rem; font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; }
-.pols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); }
-.pol {
-  --rr: -3deg;
-  margin: 0; background: #fbf8f1; padding: 0.7rem 0.7rem 0.4rem; border-radius: 3px;
-  box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.25);
-  rotate: var(--rr); transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  position: relative;
+/* What awards night looks like: three record sleeves, worn like they've been played,
+   each with its record standing up out of the open top */
+.sleeves { position: relative; margin-top: clamp(4rem, 3rem + 4vw, 6rem); }
+.sleeves h3 { margin: 0 0 0.6rem; font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; }
+.sleeve-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); }
+.sleeve-row li { padding-top: 27%; } /* room for the record above its sleeve (% of the column's width) */
+.sleeve {
+  --rr: -3deg; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; container-type: inline-size;
+  rotate: var(--rr); transition: rotate 0.5s var(--ease), scale 0.5s var(--ease);
 }
-.pols li:nth-child(2) .pol { --rr: 2.5deg; margin-top: 2.2rem; }
-.pols li:nth-child(3) .pol { --rr: -1.5deg; }
-.pol:hover { rotate: 0deg; scale: 1.03; }
-.pol img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(0.9) contrast(1.05); }
-.pol figcaption { font-family: var(--f-script); color: var(--w-ink); font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem); text-align: center; padding: 0.5rem 0 0.2rem; line-height: 1.1; }
-.pol::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 26px; translate: -50% 0; rotate: 3deg; background: rgb(244 232 196 / 0.85); box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+.sleeve-row li:nth-child(2) .sleeve { --rr: 2.5deg; margin-top: 2.2rem; }
+.sleeve-row li:nth-child(3) .sleeve { --rr: -1.5deg; }
+
+/* the record: the turntable's red vinyl, with its own label colour */
+.disc {
+  --peek: -26%;
+  position: absolute; z-index: 0; top: 0; left: 5%; width: 90%; aspect-ratio: 1; border-radius: 50%;
+  translate: 0 var(--peek); box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.7);
+  transition: translate 0.9s var(--ease), rotate 0.9s var(--ease);
+  transition-delay: calc(var(--rd, 0s) + 0.3s);
+}
+.disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url("../assets/weird/record.webp") center / cover; filter: var(--vinyl, none); }
+.disc::after { /* label, spindle hole and a printed ring */
+  content: ""; position: absolute; inset: 33%; border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, #120c0d 0 7%, transparent 8%),
+    radial-gradient(circle closest-side, transparent 74%, rgb(31 42 68 / 0.28) 75% 77%, transparent 78%),
+    var(--lab, var(--w-cream));
+}
+.sleeve-row li:nth-child(1) .disc { --lab: var(--w-gold); }
+.sleeve-row li:nth-child(2) .disc { --lab: var(--w-red); --vinyl: hue-rotate(38deg) saturate(1.25) brightness(1.3); } /* amber vinyl */
+.sleeve-row li:nth-child(3) .disc { --lab: var(--w-cream); }
+/* the record slides up out of its sleeve as the row comes into view */
+.js .weird .sleeve-row li:not(.is-in) .disc { translate: 0 0; }
+
+/* the sleeve: the photo as the cover, a title band, then wear: the record's ring
+   pressed through, scuffed edges, a shadow at the open top and paper grain */
+.cover {
+  position: relative; z-index: 1; margin: 0; aspect-ratio: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  background: #f3ead6; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+.cover img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: saturate(0.9) contrast(1.05) sepia(0.06); }
+.cover figcaption { display: flex; align-items: baseline; gap: 2.6cqw; padding: 3cqw 4.5cqw 2.4cqw; color: var(--w-ink); }
+.cover .cat { font-family: var(--f-fibra); font-size: 4.6cqw; letter-spacing: 0.12em; color: var(--w-red); }
+.cover .ttl { font-family: var(--f-script); font-size: 8.4cqw; line-height: 1.05; white-space: nowrap; }
+.cover .rpm { margin-left: auto; font-family: var(--f-goth); font-size: 3.4cqw; letter-spacing: 0.1em; opacity: 0.6; }
+.cover::before, .cover::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; }
+.cover::before { background: var(--film) 0 0 / 200px; mix-blend-mode: overlay; opacity: 0.28; }
+.cover::after {
+  background:
+    radial-gradient(circle closest-side at 50% 50%, transparent 86%, rgb(255 248 230 / 0.14) 88.2%, rgb(255 248 230 / 0.05) 90.4%, transparent 92%),
+    radial-gradient(circle closest-side at 50% 50%, rgb(255 248 230 / 0.05) 0 31%, transparent 32%),
+    linear-gradient(rgb(0 0 0 / 0.34), transparent 6%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.14), transparent 4% 96%, rgb(0 0 0 / 0.14));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 0 22px rgb(0 0 0 / 0.24);
+}
+@media (hover: hover) {
+  .sleeve-row li:hover .sleeve { rotate: 0deg; scale: 1.03; }
+  .sleeve-row li:hover .disc { translate: 0 -33%; rotate: 40deg; transition-delay: 0s; }
+}
 
 /* =====================================================================
    6. AFTER THE SHOW: a cocktail menu (poster 4 navy + gold)
@@ -1003,8 +1049,8 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
   .mirror { width: var(--size); }
   .docs-w { grid-template-columns: minmax(0, 1fr); }
   .doc-w:nth-child(2) { margin-top: 0.6rem; }
-  .pols { grid-template-columns: minmax(0, 1fr); max-width: 380px; margin-inline: auto; gap: 2.5rem; }
-  .pols li:nth-child(2) .pol { margin-top: 0; }
+  .sleeve-row { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-inline: auto; gap: 1.6rem; }
+  .sleeve-row li:nth-child(2) .sleeve { margin-top: 0; }
   .thanks { grid-template-columns: minmax(0, 1fr); }
   .t-sched { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
   .t-sched div { grid-template-columns: 1fr auto; align-items: baseline; }
@@ -1038,7 +1084,7 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
 /* Reduced motion: keep the collage, stop the motion */
 @media (prefers-reduced-motion: reduce) {
   .weird *, .weird *::before, .weird *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .weird .layer, .posters li, .pols li, .l-martini, .muse-move { translate: none !important; }
+  .weird .layer, .posters li, .sleeve-row li, .l-martini, .muse-move { translate: none !important; }
   .js .weird [data-reveal] { opacity: 1; transform: none; }
   .tonearm { rotate: 0deg; }
   .rm-in { translate: 0 0; opacity: 1; }
@@ -1047,5 +1093,5 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
 }
 
 /* scroll drift on grid items (set by js/awards.js) */
-.posters li, .pols li { translate: 0 var(--py, 0px); }
-@media (max-width: 960px) { .posters li, .pols li { translate: none; } }
+.posters li, .sleeve-row li { translate: 0 var(--py, 0px); }
+@media (max-width: 960px) { .posters li, .sleeve-row li { translate: none; } }

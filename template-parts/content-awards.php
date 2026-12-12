@@ -197,12 +197,13 @@ if ( ! defined( 'ABSPATH' ) ) {
           </div>
         </div>
 
-        <div class="polaroids">
+        <!-- What awards night looks like: three record sleeves, each record standing up out of the top -->
+        <div class="sleeves">
           <h3 id="photos-title" data-reveal>What awards night looks like.</h3>
-          <ul class="pols" aria-labelledby="photos-title">
-            <li data-depth="0.12" data-reveal><figure class="pol"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2023-awards.jpg' ) ); ?>" alt="A crowd of students cheering in front of the AAF Heartland backdrop" width="1173" height="782" loading="lazy"><figcaption>The student section</figcaption></figure></li>
-            <li data-depth="-0.12" data-reveal style="--rd: 0.12s"><figure class="pol"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-a.jpg' ) ); ?>" alt="Laptop on the stage podium showing the Viva Creative show title, with the dinner crowd beyond" width="1000" height="667" loading="lazy"><figcaption>Showtime</figcaption></figure></li>
-            <li data-depth="0.08" data-reveal style="--rd: 0.24s"><figure class="pol"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-b.jpg' ) ); ?>" alt="Winners posing with their trophies at the 2024 show" width="1200" height="800" loading="lazy"><figcaption>2024 winners</figcaption></figure></li>
+          <ul class="sleeve-row" aria-labelledby="photos-title">
+            <li data-depth="0.12" data-reveal><div class="sleeve"><span class="disc" aria-hidden="true"></span><figure class="cover"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2023-awards.jpg' ) ); ?>" alt="A crowd of students cheering in front of the AAF Heartland backdrop" width="1173" height="782" loading="lazy"><figcaption><span class="cat">A1</span> <span class="ttl">The student section</span><span class="rpm" aria-hidden="true">33⅓</span></figcaption></figure></div></li>
+            <li data-depth="-0.12" data-reveal style="--rd: 0.12s"><div class="sleeve"><span class="disc" aria-hidden="true"></span><figure class="cover"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-a.jpg' ) ); ?>" alt="Laptop on the stage podium showing the Viva Creative show title, with the dinner crowd beyond" width="1000" height="667" loading="lazy"><figcaption><span class="cat">A2</span> <span class="ttl">Showtime</span><span class="rpm" aria-hidden="true">33⅓</span></figcaption></figure></div></li>
+            <li data-depth="0.08" data-reveal style="--rd: 0.24s"><div class="sleeve"><span class="disc" aria-hidden="true"></span><figure class="cover"><img src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-b.jpg' ) ); ?>" alt="Winners posing with their trophies at the 2024 show" width="1200" height="800" loading="lazy"><figcaption><span class="cat">A3</span> <span class="ttl">2024 winners</span><span class="rpm" aria-hidden="true">33⅓</span></figcaption></figure></div></li>
           </ul>
         </div>
       </div>
