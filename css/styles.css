@@ -248,6 +248,7 @@ ul, ol { margin: 0; padding: 0; }
 .dark .link-arrow:hover { color: var(--white); }
 .link-down:hover svg { transform: translateY(3px); }   /* jumps further down the page */
 .hero .btn-row .link-arrow { min-height: 48px; margin-right: 0.75rem; font-size: 1.02rem; }
+.btn + .link-arrow { min-height: 48px; font-size: 1.02rem; } /* a text link after buttons lines up with them */
 
 /* ---------- Header ---------- */
 body::before {

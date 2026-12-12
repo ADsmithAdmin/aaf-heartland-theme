@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           <a class="w-down" href="#rules">Read the 2026–27 rules <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
 <?php else : ?>
           <a class="btn btn-red" href="#rules">Read the 2026–27 rules</a>
-          <a class="btn btn-cream-ghost" href="#sponsor">Sponsor the show</a>
+          <a class="w-down" href="#sponsor">Sponsor the show <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
 <?php endif; ?>
         </div>
       </div>
@@ -341,7 +341,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
             Sponsorship packet (PDF)
           </a>
-          <a class="btn btn-cream-ghost" href="<?php echo esc_url( aaf_page_url( 'contact' ) ); ?>">Ask about sponsoring</a>
+          <a class="w-link" href="<?php echo esc_url( aaf_page_url( 'contact' ) ); ?>">Ask about sponsoring <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>

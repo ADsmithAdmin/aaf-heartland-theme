@@ -170,14 +170,14 @@ if ( ! defined( 'ABSPATH' ) ) {
           <p class="lead">Professional and student entries for the 2027 American Advertising Awards are open now. Read the 2026–27 rules before you enter. This season includes new guidance on AI-generated content.</p>
           <div class="btn-row">
             <?php aaf_entry_buttons( 'btn', 'btn' ); ?>
-            <a class="btn btn-ghost" href="<?php echo esc_url( aaf_page_url( 'awards', 'rules' ) ); ?>">Rules and details</a>
+            <a class="link-arrow" href="<?php echo esc_url( aaf_page_url( 'awards', 'rules' ) ); ?>">Rules and details <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           </div>
 <?php else : ?>
           <h2 id="awards-band-title" class="h2">Entries open soon. The rules are out now.</h2>
           <p class="lead">Read the 2026–27 rules before you build your entries. This season includes new guidance on AI-generated content.</p>
           <div class="btn-row">
             <a class="btn" href="<?php echo esc_url( aaf_page_url( 'awards' ) ); ?>">See awards details</a>
-            <a class="btn btn-ghost" href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">Professional rules (PDF)</a>
+            <a class="link-arrow" href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">Professional rules (PDF) <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           </div>
 <?php endif; ?>
         </div>

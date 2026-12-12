@@ -269,6 +269,14 @@
 .w-down svg { width: 18px; height: 18px; flex: none; transition: transform 0.2s ease; }
 .w-down:hover { color: #fff; }
 .w-down:hover svg { transform: translateY(3px); }
+/* text links with an arrow, in place of see-through buttons */
+.w-link {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 48px;
+  color: var(--w-cream); font-weight: 600; font-size: 1rem; text-decoration: none;
+}
+.w-link svg { width: 18px; height: 18px; flex: none; transition: transform 0.2s ease; }
+.w-link:hover { color: #fff; }
+.w-link:hover svg { transform: translateX(3px); }
 .w-title { margin: 0; line-height: 0; }
 .lockup { width: min(600px, 84vw); height: auto; overflow: visible; filter: drop-shadow(0 10px 26px rgb(18 22 52 / 0.35)) drop-shadow(0 0 0 transparent); } /* the empty second shadow keeps Safari from handing this one to the GPU, where it can be cut off while scrolling */
 .lk-lets, .lk-make, .lk-it, .lk-sub { fill: var(--w-cream); }
