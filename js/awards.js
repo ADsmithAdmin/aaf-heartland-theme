@@ -21,149 +21,6 @@
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- The ticket tear ----------
-     A small physics simulation, played once when the ticket comes into view. Someone
-     pulls the stub's far corner: tension builds and the corner curls back. When it beats
-     the next perforation hole the paper gives and the rip runs on, the tension eases, and
-     it catches again; every hole holds a little differently, so the rip surges and
-     hesitates unevenly, like real paper (stick-slip). What you see follows that rip
-     smoothly, so each surge eases in and out rather than jumping. The torn part leans away
-     about the point where it is still attached; once the last hole lets go, the stub
-     drops, sways and settles, and the ticket gives a small recoil.
-     The ticket stays real HTML. Its stub is swapped for copies laid exactly over it: the
-     part still attached and the torn part, their paper above the ticket and their shadow
-     beneath it (css: .ticket-tear). They sit outside the ticket, so only these small
-     pieces are redrawn as they move, not the whole ticket and its soft shadow, which keeps
-     every frame quick.
-     The motion is worked out in fixed small steps, so it plays the same at any screen
-     refresh rate. */
-  function tearTicket(t) {
-    var stub = t.querySelector(".ticket-stub");
-    if (!stub) return;
-    function layer(name) {
-      var l = document.createElement("div");
-      l.className = "ticket-tear is-moving " + name;
-      l.setAttribute("aria-hidden", "true");
-      return l;
-    }
-    function part(l, name) {   /* a piece moves as a whole; inside it, its shadow or paper (.tear-ink) and the copy */
-      var p = document.createElement("div"), ink = document.createElement("div");
-      p.className = "tear-part " + name;
-      ink.className = "tear-ink";
-      ink.appendChild(stub.cloneNode(true));
-      p.appendChild(ink);
-      l.appendChild(p);
-      return p;
-    }
-    /* each layer shares the ticket's grid cell and columns, so it lies exactly over it */
-    var under = layer("tear-shadow"), over = layer("tear-paper");
-    var restParts = [part(under, "tear-rest"), part(over, "tear-rest")];
-    var flapParts = [part(under, "tear-flap"), part(over, "tear-flap")];
-    t.parentNode.insertBefore(under, t);
-    t.parentNode.insertBefore(over, t.nextSibling);
-    t.classList.add("is-torn");
-    var W = stub.offsetWidth, H = stub.offsetHeight, k = W / 150;   /* k scales the motion to the stub */
-    /* The lean is sized to the stub, so its top never moves more than about half the stub's
-       width, and to the room beside it, so on a phone, where the ticket nearly meets the
-       edge of the screen, it leans less and the loose stub slides back a little to stay in view. */
-    var RAD = Math.PI / 180, room = document.documentElement.clientWidth - stub.getBoundingClientRect().right;
-    var natural = Math.atan(0.55 * W / H) / RAD;
-    var MAXDEG = Math.min(natural, Math.asin(Math.max(0, Math.min(1, (room + 10) / H))) / RAD);
-    var REST = Math.min(natural * 0.85, MAXDEG);   /* the angle the loose stub settles at */
-    var SLIDE = Math.min(18 * k, room - 6 - (W * Math.cos(REST * RAD) + H * Math.sin(REST * RAD) - W));
-    var DROP = 24 * k, CURL = 34 * k;
-    var HOLES = Math.max(6, Math.round(H / 44)), hold = [], h;
-    for (h = 0; h < HOLES; h++) hold.push(h === 0 ? 1 : 0.4 + Math.random() * 0.45);
-    var F = 0, rip = 0, slipping = false;   /* the pull, and how far the paper has actually given */
-    var front = 0, fv = 0;                  /* where the rip is drawn, easing after it */
-    var curl = 0, rot = 0, rv = 0, free = false, fx = 0, fxv = 0, fy = 0, fyv = 0;
-    /* a spring pulling x toward its target: w sets how quick, z how much it overshoots (1 = none) */
-    function pull(x, v, to, w, z, dt) { return v + (w * w * (to - x) - 2 * z * w * v) * dt; }
-    function sim(dt) {
-      if (!free) {
-        F += 3.4 * dt;
-        var hole = Math.min(HOLES - 1, Math.floor(rip * HOLES + 1e-6));
-        if (!slipping && F >= hold[hole]) slipping = true;
-        if (slipping) {
-          var adv = 2.4 * dt;
-          rip = Math.min(1, rip + adv);
-          F -= 3 * adv;
-          if (F <= 0.25) slipping = false;
-        }
-      }
-      fv = pull(front, fv, rip, 15, 1, dt);
-      front = Math.max(0, Math.min(1, front + fv * dt));
-      if (!free && rip >= 1 && front > 0.995) { free = true; front = 1; rv += MAXDEG * 1.5; }   /* the last hole lets go */
-      curl += ((free ? 0 : Math.min(1, F) * CURL) - curl) * (1 - Math.exp(-7 * dt));
-      rv = free ? pull(rot, rv, REST, 8, 0.4, dt) : pull(rot, rv, MAXDEG * Math.min(1, front * 1.1), 13, 0.8, dt);
-      rot += rv * dt;
-      if (free) {
-        fyv = pull(fy, fyv, DROP, 10, 0.6, dt); fy += fyv * dt;
-        fxv = pull(fx, fxv, SLIDE, 7, 0.9, dt); fx += fxv * dt;
-      }
-    }
-    var shown = {};
-    function put(parts, inner, prop, value) {   /* only touch the page when something visibly changes */
-      var key = parts[0].className + inner + prop;
-      if (shown[key] === value) return;
-      shown[key] = value;
-      parts.forEach(function (p) {
-        var el = inner ? p.firstChild.firstChild : p;
-        if (prop.charAt(0) === "-") el.style.setProperty(prop, value); else el.style[prop] = value;
-      });
-    }
-    function draw(done) {
-      var f = +(front * H).toFixed(1), c = +curl.toFixed(1), d = Math.max(0, c - f), m = Math.min(c, f);
-      /* the paper below the rip stays on the ticket; above it is the torn part. The pulled
-         corner is cut away where it curls back, across whichever part holds it, and the
-         curl (::after) shows the paper's underside folded over it */
-      put(restParts, 1, "clipPath", done ? "inset(100% 0 0 0)" :
-        "polygon(0 " + f + "px, calc(100% - " + d + "px) " + f + "px, 100% " + (f + d) + "px, 100% 100%, 0 100%)");
-      put(flapParts, 1, "clipPath", done ? "none" :
-        "polygon(0 0, calc(100% - " + c + "px) 0, calc(100% - " + d + "px) " + m + "px, calc(100% - " + d + "px) " + f + "px, 0 " + f + "px)");
-      put(restParts, 1, "--curl", c + "px");
-      put(flapParts, 1, "--curl", c + "px");
-      put(flapParts, 0, "transformOrigin", done ? "0 100%" : "0 " + f + "px");
-      put(flapParts, 0, "transform", "translate(" + fx.toFixed(1) + "px, " + fy.toFixed(1) + "px) rotate(" + rot.toFixed(2) + "deg)");
-    }
-    var STEP = 1 / 240, acc = 0, last = 0, began = 0;
-    function frame(now) {
-      if (!began) began = last = now;
-      acc += Math.min(0.05, (now - last) / 1000);
-      last = now;
-      while (acc >= STEP) { sim(STEP); acc -= STEP; }
-      var settled = free && Math.abs(rot - REST) < 0.05 && Math.abs(rv) < 0.3 && Math.abs(fy - DROP) < 0.1 && Math.abs(fyv) < 1 &&
-        Math.abs(fx - SLIDE) < 0.1 && Math.abs(fxv) < 1;
-      if (settled || now - began > 7000) {
-        free = true; front = 1; curl = 0; rot = REST; fx = SLIDE; fy = DROP;
-        draw(true);
-        under.classList.remove("is-moving");
-        over.classList.remove("is-moving");
-        return;
-      }
-      draw(false);
-      window.requestAnimationFrame(frame);
-    }
-    draw(false);
-    window.requestAnimationFrame(frame);
-  }
-  var tickets = document.querySelectorAll(".ticket-w");
-  if (tickets.length && !reduce.matches && "IntersectionObserver" in window) {
-    var tearIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        tearIO.unobserve(e.target);
-        var t = e.target, waited = 0;
-        setTimeout(function still() {   /* a beat after it has finished rising into view */
-          var cs = getComputedStyle(t);
-          if ((cs.transform !== "none" || cs.opacity !== "1") && (waited += 100) < 3000) { setTimeout(still, 100); return; }
-          tearTicket(t);
-        }, 450);
-      });
-    }, { threshold: 0.7 });
-    Array.prototype.forEach.call(tickets, function (t) { tearIO.observe(t); });
-  }
-
   /* ---------- Scroll + pointer parallax ----------
      Each [data-depth] layer drifts with scroll relative to its section:
      positive depth lags behind (feels far away), negative depth runs ahead (feels close).
@@ -340,4 +197,301 @@
       card.style.setProperty("--ry", "0deg");
     });
   });
+})();
+
+/* AAF Heartland | A single, time-based paper tear. No libraries or external assets. */
+(() => {
+  'use strict';
+  const release = 1.04, duration = 1.86;
+  const unit = Math.SQRT1_2;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const smooth = v => (v = clamp(v), v*v*(3 - 2*v));
+  const ease = (a,b,t) => smooth((t-a)/(b-a));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The same sampled punches form both outlines. Whole holes only, with
+  // equal clearance to the two corner notches at every ticket height.
+  function perforation(h, narrow) {
+    const r = narrow ? 10 : 15, hole = narrow ? 2.1 : 2.5;
+    const count = Math.max(1, Math.round((h-2*r)/(narrow ? 10 : 11)));
+    const pitch = (h-2*r)/count;
+    const points = [];
+    for (let i=0; i<=24; i++) {
+      const a = i*Math.PI/48;
+      points.push([r*Math.cos(a), r*Math.sin(a), 0]);
+    }
+    for (let k=0; k<count; k++) {
+      const y = r + pitch*(k+.5);
+      // Tiny matching deviations in the paper between punches.
+      for (let i=0; i<5; i++) {
+        const j = 5*k+i;
+        const tooth = .56*Math.sin(j*71.9) + .28*Math.sin(j*17.5);
+        const start = k ? pitch/2-hole : 0;
+        points.push([0, r+k*pitch-start+(start+pitch/2-hole)*i/5, tooth]);
+      }
+      for (let i=0; i<=12; i++) {
+        const a = (i/12-.5)*Math.PI;
+        points.push([hole*Math.cos(a), y+hole*Math.sin(a), 0]);
+      }
+    }
+    for (let i=0; i<=24; i++) {
+      const a = i*Math.PI/48;
+      points.push([r*Math.sin(a), h-r*Math.cos(a), 0]);
+    }
+    return {points, r};
+  }
+
+  function mount(card) {
+    const main = card.querySelector('.ticket-main'), stub = card.querySelector('.ticket-stub');
+    if (!main || !stub || card.classList.contains('ht-paper') ||
+        !getComputedStyle(card).getPropertyValue('--ht-ready')) return;
+    const labels = ['.stub-script','.stub-text','.stub-time','.stub-time small'].map(q=>stub.querySelector(q));
+    if (labels.some(x=>!x) || !window.ResizeObserver || !window.IntersectionObserver ||
+        !CSS.supports('clip-path','path("M0 0 L1 1 Z")')) return;
+    const ink = document.createElement('canvas'), shade = document.createElement('canvas');
+    const ctx = ink.getContext('2d'), shadow = shade.getContext('2d');
+    if (!ctx || !shadow) return;
+    shade.className = 'ht-shade';
+    ink.setAttribute('aria-hidden','true');
+    shade.setAttribute('aria-hidden','true');
+    card.append(shade,ink);
+    card.classList.add('ht-paper');
+
+    let w, h, scale, cuts, type, boundary, allowance, pad, ratio;
+    let time = reduce.matches ? duration : 0, playing = false, raf = 0, last = null;
+    function measure() {
+      const cs = getComputedStyle(card);
+      w = parseFloat(getComputedStyle(stub).width);
+      h = parseFloat(getComputedStyle(stub).height);
+      if (!w || !h) return;
+      const x = parseFloat(getComputedStyle(main).width);
+      const narrow = w < 100;
+      cuts = perforation(h,narrow);
+      const edge = cuts.points.map(([u,v,j])=>'L'+(x-u+j).toFixed(2)+' '+v.toFixed(2)).join('');
+      card.style.setProperty('--ht-cut','path("M0 0'+edge+'L0 '+h+'Z")');
+      allowance = Math.max(16, (card.closest('#date').clientWidth-x-w)*.5 - (parseFloat(cs.left)||0) - 7);
+      scale = Math.min(1, allowance/(.275*h));
+      pad = 48;
+      ratio = Math.min(2.5, Math.max(1.75, devicePixelRatio || 1));
+      const width = Math.ceil(w+pad*2+Math.min(allowance,.34*h));
+      const height = Math.ceil(h+pad*2+.23*h);
+      for (const el of [ink,shade]) {
+        const d = el === ink ? ratio : .5;
+        el.style.cssText = 'left:'+(x-pad)+'px;top:'+(-pad)+'px;width:'+width+'px;height:'+height+'px';
+        el.width = Math.ceil(width*d);
+        el.height = Math.ceil(height*d);
+      }
+      // Non-perforated sides are sampled too, so the full outline bends.
+      boundary = [];
+      const add = (u,v)=>boundary.push([u,v,0]);
+      const R = 18;
+      for (let u=cuts.r; u<w-R; u+=5) add(u,0);
+      for (let i=0; i<=24; i++) add(w-R+R*Math.sin(i*Math.PI/48), R-R*Math.cos(i*Math.PI/48));
+      for (let v=R; v<h-R; v+=5) add(w,v);
+      for (let i=0; i<=24; i++) add(w-R+R*Math.cos(i*Math.PI/48), h-R+R*Math.sin(i*Math.PI/48));
+      for (let u=w-R; u>cuts.r; u-=5) add(u,h);
+      boundary.push(...cuts.points.slice().reverse());
+
+      // Read the existing stub. Main ticket, schedule and countdown stay HTML.
+      type = labels.map((el,i)=>{
+        const style = getComputedStyle(el);
+        const font = style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+        const value = (i===2 ? el.firstChild.textContent : el.textContent).trim();
+        const text = style.textTransform === 'uppercase' ? value.toUpperCase() : value;
+        const size = parseFloat(style.fontSize);
+        const y = el.offsetTop+(i===3 ? labels[2].offsetTop : 0)+(i===2 ? size : el.offsetHeight)/2;
+        return {font,text,y,size,color:style.color,spacing:parseFloat(style.letterSpacing)||0};
+      });
+      draw(time);
+    }
+
+    function draw(t) {
+      if (!h || !w) return;
+      const ramp = (a,b)=>ease(a,b,t);
+      const s = scale, travel = h*s;
+      const p = clamp((t-.07)/(release-.07));
+      // Ease into the first punch, pick up speed, catch briefly near the end.
+      const pull = p*p*(1.87-.87*p)+.022*Math.sin(4*Math.PI*p)*Math.sin(Math.PI*p);
+      const hinge = (cuts.r+(h-2*cuts.r)*pull + h*.135*(1-(1-clamp((t-release)/.24))**2))*unit;
+      const bend = Math.min(80,h*.19);
+      const a = Math.sqrt(s) * (1.015*ramp(.035,.41)-.175*ramp(.46,release))*(1-ramp(release,1.51));
+      const grip = .245*ramp(0,.29)*(1-ramp(.77,1.33));
+      const light = ramp(0,.32)*(1-ramp(1.04,1.52));
+      const lift = 14*ramp(1.035,1.24)*(1-ramp(1.26,1.63));
+      const kx = .13*Math.sqrt(s), ky = -.12*Math.sqrt(s);
+      const pivot = h-cuts.r;
+      const toe = travel*(.042*ramp(release,1.185)+.074*ramp(release,1.35)-.055*ramp(1.35,1.75)+.003*ramp(1.75,duration));
+      const drop = h*(.027*ramp(release,1.205)+.062*ramp(release,1.345)-.04*ramp(1.345,1.69)+.004*ramp(1.69,duration));
+      // Integrate a circular bend into a straight, lifted flap. All points
+      // below the moving fold remain on the page, including the last bridge.
+      function curl(u,v) {
+        const d = Math.max(0,hinge-(u+v)*unit);
+        const arc = Math.min(d,bend), straight = d-arc;
+        const phi = a*arc/bend;
+        const rolled = a>.00001 ? bend/a*Math.sin(phi) : arc;
+        const z = (a>.00001 ? bend/a*(1-Math.cos(phi)) : 0)+straight*Math.sin(phi);
+        const short = (d-rolled-straight*Math.cos(phi))*unit;
+        return [u*Math.cos(grip)+short+kx*z, v+short+ky*z-u*.08*Math.sin(grip), z+u*Math.sin(grip)];
+      }
+      let angle = 0;
+      if (t>release) {
+        // Continuous position and speed through the last punch. The free
+        // end travels farther, then both corners come to rest on the table.
+        const top = curl(0,0);
+        const extension = clamp((t-release)/.205);
+        const end = (h-cuts.r)*unit;
+        const A = .84*Math.sqrt(s);
+        const dx = unit*(1-Math.cos(A))+kx*Math.sin(A);
+        const start = unit*(bend-bend*Math.sin(A)/A)+kx*bend*(1-Math.cos(A))/A+(end-bend)*dx;
+        const peak = .259*travel;
+        const target = start+(peak-start)*smooth(extension)+dx*h*unit*.23*extension*(1-extension)**2
+                      -.087*travel*ramp(1.245,1.72)+.005*travel*ramp(1.72,duration);
+        angle = Math.asin(Math.max(-.4,Math.min(.4,(target-toe-top[0])/(pivot-top[1]))));
+      }
+      const cr = Math.cos(angle), sr = Math.sin(angle);
+      function project(u,v) {
+        const [x,y,z] = curl(u,v);
+        return [toe+x*cr-(y-pivot)*sr, drop+pivot+x*sr+(y-pivot)*cr, z+lift];
+      }
+      const tug = s*(-4*ramp(0,.92)-2*ramp(.93,release)+4*ramp(release,1.235)-.8*ramp(1.235,1.58));
+      card.style.translate = tug.toFixed(2)+'px 0';
+      const shape = new Path2D(), cast = new Path2D(), fibers = new Path2D();
+      for (let i=0; i<boundary.length; i++) {
+        const [u,v,j] = boundary[i], [x,y,z] = project(u+j,v);
+        const seam = i>=boundary.length-cuts.points.length;
+        // A subpixel bleed on attached bridges hides antialiasing between layers.
+        const bleed = seam ? .7*(1-smooth((x-u-j)/1.8))*(1-clamp(u/2)) : 0;
+        shape.lineTo(x-bleed,y);
+        cast.lineTo(x+z*.08,y+12+z*.105);
+        if (seam) fibers.lineTo(x+.44,y);
+      }
+      shape.closePath();
+      cast.closePath();
+      for (const c of [ctx,shadow]) {
+        const el = c.canvas, sx = el.width/parseFloat(el.style.width), sy = el.height/parseFloat(el.style.height);
+        c.resetTransform();
+        c.clearRect(0,0,el.width,el.height);
+        c.setTransform(sx,0,0,sy,sx*pad,sy*pad);
+      }
+      shadow.fillStyle = 'rgba(34,38,70,.30)';
+      shadow.fill(cast);
+      ctx.save();
+      ctx.translate(0,1.65+light*.5);
+      ctx.fillStyle = '#d7bd93';
+      ctx.fill(shape);
+      ctx.restore();
+      ctx.save();
+      ctx.clip(shape);
+      const base = ctx.createLinearGradient(0,0,w*.8,h+drop);
+      base.addColorStop(0,'#fbf4e4');
+      base.addColorStop(1,'#f3e5c8');
+      ctx.fillStyle = base;
+      ctx.fillRect(-4,-pad,w+travel*.4+12,h+pad*2+.23*h);
+
+      // The print runs parallel to the curl axis. Project each edge of each stripe.
+      ctx.fillStyle = 'rgba(212,23,45,.064)';
+      ctx.beginPath();
+      for (let n=10; n<(w+h)*unit; n+=20) {
+        const v = n/unit, next = (n+10)/unit;
+        const l = project(-4,v+4), r = project(w+4,v-w-4);
+        const b = project(w+4,next-w-4), e = project(-4,next+4);
+        ctx.moveTo(l[0],l[1]); ctx.lineTo(r[0],r[1]); ctx.lineTo(b[0],b[1]); ctx.lineTo(e[0],e[1]);
+        ctx.closePath();
+      }
+      ctx.fill();
+
+      // Print in the local tangent plane. Short individual letters on the
+      // long spine follow the changing surface normal as the curl passes.
+      function print(text,x,y,rotation,maxWidth) {
+        const m=project(x,y), u=project(x+1,y), v=project(x,y+1);
+        ctx.save();
+        ctx.transform(u[0]-m[0],u[1]-m[1],v[0]-m[0],v[1]-m[1],m[0],m[1]);
+        ctx.rotate(rotation);
+        ctx.fillText(text,0,0,maxWidth);
+        ctx.restore();
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      type.forEach(({text,font,size,spacing,y,color},i)=>{
+        ctx.font = font;
+        ctx.fillStyle = color;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = (i===1 ? 0 : spacing)+'px';
+        if (i!==1) {
+          print(text,w/2,y+(i===0 ? size*.075 : 0),i===0 ? -.14 : 0,w*.88);
+        } else {
+          const glyphs = Array.from(text), widths = glyphs.map(c=>ctx.measureText(c).width+spacing);
+          let at = y+widths.reduce((sum,n)=>sum+n,0)/2;
+          glyphs.forEach((c,j)=>{
+            print(c,w/2,at-widths[j]/2,-Math.PI/2,w);
+            at -= widths[j];
+          });
+        }
+      });
+      if (light>.001) {
+        const lo = project(0,(hinge-bend)/unit), hi = project(0,hinge/unit);
+        const nx = (cr-sr)*unit, ny = (cr+sr)*unit;
+        const length = (hi[0]-lo[0])*nx+(hi[1]-lo[1])*ny;
+        const tone = ctx.createLinearGradient(lo[0]-nx*length,lo[1]-ny*length,lo[0]+nx*length*1.25,lo[1]+ny*length*1.25);
+        tone.addColorStop(0,'rgba(108,56,32,.13)');
+        tone.addColorStop(.41,'rgba(118,58,34,.185)');
+        tone.addColorStop(.66,'rgba(255,254,237,.42)');
+        tone.addColorStop(.86,'rgba(255,251,221,.08)');
+        tone.addColorStop(1,'rgba(255,251,221,0)');
+        ctx.globalAlpha=light;
+        ctx.fillStyle=tone;
+        ctx.fill(shape);
+        ctx.globalAlpha=1;
+      }
+      ctx.strokeStyle='rgba(255,253,243,.9)';
+      ctx.lineWidth=1.4;
+      ctx.stroke(fibers);
+      ctx.restore();
+    }
+
+    // One pass. Offscreen or hidden tabs pause the clock. Scrolling up
+    // never reverses a completed tear. The wrapper itself does not move.
+    let visible=false, started=false;
+    function tick(now) {
+      raf=0;
+      if (!playing || !visible || document.hidden) return;
+      if (last!==null) time=Math.min(duration,time+Math.min(50,now-last)/1000);
+      last=now;
+      draw(time);
+      if (time<duration) raf=requestAnimationFrame(tick);
+      else { playing=false; card.classList.remove('ht-moving'); }
+    }
+    function update() {
+      cancelAnimationFrame(raf);
+      last=null;
+      card.classList.toggle('ht-moving',visible && !document.hidden && playing);
+      if (visible && !document.hidden && playing) raf=requestAnimationFrame(tick);
+    }
+    const io = new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      const span=Math.min(entry.boundingClientRect.height,entry.rootBounds?.height || innerHeight);
+      const before=visible && playing;
+      visible=entry.isIntersecting;
+      if (!started && visible && entry.intersectionRect.height>=span*.76) {
+        started=true;
+        playing=time<duration;
+      }
+      if (before !== (visible && playing)) update();
+    },{threshold:Array.from({length:21},(_,i)=>i/20)});
+    io.observe(card.parentElement);
+    const resized = new ResizeObserver(measure);
+    resized.observe(card);
+    resized.observe(stub);
+    resized.observe(card.closest('#date'));
+    document.addEventListener('visibilitychange',update);
+    reduce.addEventListener?.('change',()=>{
+      if (reduce.matches) {
+        time=duration; playing=false; update(); draw(time);
+      }
+    });
+    if (document.fonts) document.fonts.ready.then(measure);
+    measure();
+  }
+  function init() { document.querySelectorAll('#date .ticket-w').forEach(mount); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();

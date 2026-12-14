@@ -355,22 +355,15 @@
   background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 0.22), transparent 60%); mix-blend-mode: screen; animation: flicker 3.2s steps(1) infinite; }
 
 /* the ticket */
-.ticket-w-wrap {
-  position: relative; z-index: 7; display: grid; justify-items: center;
-  --ticket-shadow: drop-shadow(0 2px 0 #e8d7b4) drop-shadow(0 26px 24px rgb(40 50 90 / 0.3)) drop-shadow(0 8px 10px rgb(40 50 90 / 0.16));
-}
-/* the ticket, and the layer that takes over its stub when it tears (below): the same box */
-.ticket-w, .ticket-tear {
+.ticket-w-wrap { position: relative; z-index: 7; display: grid; justify-items: center; }
+.ticket-w {
   --stub: clamp(118px, 18%, 190px);
-  grid-area: 1 / 1;
   position: relative; width: min(820px, 100%);
   display: grid; grid-template-columns: minmax(0, 1fr) var(--stub);
   color: var(--w-ink);
   rotate: -2deg;
-}
-.ticket-w {
   /* drop-shadow follows each half's cut edge, so the shadow tears along with the paper */
-  filter: var(--ticket-shadow);
+  filter: drop-shadow(0 2px 0 #e8d7b4) drop-shadow(0 26px 24px rgb(40 50 90 / 0.3)) drop-shadow(0 8px 10px rgb(40 50 90 / 0.16));
 }
 /* Each half carries its own paper and its own cut: a notch at the top and bottom of the
    perforation, plus a column of half-holes along it. Side by side the half-holes form a
@@ -409,32 +402,7 @@
   background:
     repeating-linear-gradient(135deg, transparent 0 10px, rgb(212 23 45 / 0.06) 10px 20px),
     linear-gradient(160deg, #fbf4e4, #f3e5c8);
-  position: relative;
 }
-/* The tear (js/awards.js) clips the stub below the rip and cuts its pulled corner away;
-   this is that corner curled back: the paper's underside, folded over it. */
-.ticket-stub::after {
-  content: ""; position: absolute; right: 0; top: 0;
-  width: var(--curl, 0px); height: var(--curl, 0px); pointer-events: none;
-  background: linear-gradient(225deg, transparent 50%, #c9b083 50%, #fbf4e6 58%, #f1e5cc);
-}
-/* The tear (js/awards.js) swaps the stub for copies laid exactly over it: the part still
-   attached (.tear-rest), clipped below the rip, and the torn part (.tear-flap), clipped
-   above it. The torn part leans away about the point where it is still attached, so the
-   gap opens from the top down; once it is loose it drops and settles askew. Their paper
-   lies above the ticket and their shadow beneath it, so, as with the one shadow under the
-   whole ticket, no shadow falls on paper and the perforation holes stay evenly shaded. */
-.ticket-w.is-torn > .ticket-stub { visibility: hidden; }
-.ticket-tear { pointer-events: none; }
-.tear-part { grid-area: 1 / 2; position: relative; }
-.tear-ink { height: 100%; }
-/* each copy reaches 1px under the ticket's edge, its holes still centred on the perforation,
-   so the two edges meet without a hairline showing between the holes */
-.tear-ink > .ticket-stub { height: 100%; margin-left: -1px; border-left: 1px solid transparent; --edge: 1px; }
-.tear-shadow .tear-ink { filter: var(--ticket-shadow); }
-.tear-paper .tear-ink { filter: drop-shadow(0 0 0 transparent); }   /* draws its text exactly as inside the ticket */
-/* while the torn part moves, it is drawn once, shadow and all, then only slid and turned */
-.ticket-tear.is-moving .tear-flap { will-change: transform; }
 .stub-text { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-goth); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.74rem; color: var(--w-ink); }
 .stub-script { font-family: var(--f-script); color: var(--w-gold-deep); font-size: 2.1rem; line-height: 0.7; rotate: -8deg; }
 .stub-time { font-family: var(--f-fibra); font-size: 1.5rem; color: var(--w-red); line-height: 1; }
@@ -1059,7 +1027,7 @@
   .thanks { grid-template-columns: minmax(0, 1fr); }
   .t-sched { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
   .t-sched div { grid-template-columns: 1fr auto; align-items: baseline; }
-  .ticket-w, .ticket-tear { --stub: 92px; rotate: -1deg; }
+  .ticket-w { --stub: 92px; rotate: -1deg; }
   .stub-script { font-size: 1.6rem; }
   .stub-time { font-size: 1.15rem; }
   .l-glove { width: 124vw; left: -44vw; bottom: -10px; --z: 2; }
@@ -1101,3 +1069,94 @@
 /* scroll drift on grid items (set by js/awards.js) */
 .posters li, .sleeve-row li { translate: 0 var(--py, 0px); }
 @media (max-width: 960px) { .posters li, .sleeve-row li { translate: none; } }
+
+/* AAF Heartland | Save the date. Enhance the ticket only after the renderer mounts. */
+#date .ticket-w { --ht-ready: 1; }
+#date .ticket-w.ht-paper {
+  --ht-room: clamp(10px, 10vw - 24px, 80px);
+  width: min(820px, 100% - var(--ht-room));
+  left: calc(-1 * min(2.5vw, 26px));
+  filter: none;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+}
+#date .ht-paper.ht-moving { will-change: translate; }
+#date .ht-paper .ticket-main,
+#date .ht-paper .ticket-stub {
+  -webkit-mask: none;
+  mask: none;
+  rotate: none;
+  transform: none;
+  min-width: 0;
+}
+#date .ht-paper .ticket-main {
+  position: relative;
+  clip-path: var(--ht-cut);
+  background: radial-gradient(120% 90% at 0% 0%, #fffdf4, transparent 60%),
+              linear-gradient(160deg, #fffaf0, #f6ead2);
+}
+#date .ht-paper::before, #date .ht-paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 var(--stub) 0 0;
+  border-radius: 18px 0 0 18px;
+}
+#date .ht-paper::before {
+  inset: 4px calc(var(--stub) + 5px) 2px 1px;
+  box-shadow: 0 24px 38px rgb(30 40 78 / .26), 0 7px 14px rgb(44 36 43 / .15);
+}
+#date .ht-paper::after {
+  clip-path: var(--ht-cut);
+  background: #e2cfaa;
+  transform: translateY(1.6px);
+}
+/* Keep the live type in the grid for font sizing, reflow and the no-script fallback. */
+#date .ht-paper .ticket-stub {
+  position: relative;
+  visibility: hidden;
+  padding-inline: 0;
+}
+#date .ht-paper .stub-text, #date .ht-paper .stub-script, #date .ht-paper .stub-time {
+  position: relative;
+  white-space: nowrap;
+}
+#date .ht-paper > canvas {
+  display: block;
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+#date .ht-paper > .ht-shade {
+  z-index: -2;
+  filter: blur(12px);
+}
+@media (max-width: 720px) {
+  #date .ticket-w.ht-paper {
+    --stub: clamp(66px, 20.5vw, 92px);
+    --ht-room: clamp(8px, 5vw - 8px, 28px);
+    rotate: -1deg;
+  }
+  #date .ht-paper .ticket-main {
+    padding: clamp(22px, 5vw, 30px) clamp(14px, 4.2vw, 26px);
+    gap: clamp(.85rem, 3.6vw, 1.1rem);
+  }
+  #date .ht-paper .ticket-main h2 { font-size: clamp(1.85rem, 9.5vw, 3.65rem); }
+  #date .ht-paper .t-date strong { font-size: clamp(1.4rem, 6.5vw, 2.6rem); line-height: 1.02; }
+  #date .ht-paper .t-sched div { gap: 3px; align-items: baseline; }
+  #date .ht-paper .t-sched dt { font-size: clamp(.55rem, 2.35vw, .7rem); letter-spacing: .07em; }
+  #date .ht-paper .t-sched dd { font-size: clamp(.76rem, 3.6vw, 1.05rem); }
+  #date .ht-paper .t-venue { font-size: clamp(.84rem, 3.65vw, 1.05rem); line-height: 1.36; gap: .35rem; }
+  #date .ht-paper .t-venue svg { width: 16px; height: 16px; }
+  #date .ht-paper .countdown { font-size: clamp(.6rem, 2.55vw, .8rem); letter-spacing: .05em; gap: .4rem; }
+  #date .ht-paper .countdown strong { font-size: 1.55rem; }
+  #date .ht-paper .stub-script { font-size: clamp(1.18rem, 5.5vw, 1.6rem); }
+  #date .ht-paper .stub-time small { font-size: clamp(.43rem, 2vw, .58rem); letter-spacing: .1em; }
+}
+@media (max-width: 359px) {
+  #date .ht-paper .t-sched div { grid-template-columns: 1fr; gap: 0; }
+  #date .ht-paper .t-sched dd { font-size: .9rem; }
+}
