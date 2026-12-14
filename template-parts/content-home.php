@@ -103,7 +103,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <section id="membership" class="section bg-paper" aria-labelledby="membership-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="membership-title" class="h2">Pick a membership. Join in about two minutes.</h2>
+          <h2 id="membership-title" class="h2">Pick a membership.<br> Reap the benefits.</h2>
           <p class="lead">Choose an option below to go straight to secure checkout. Teams save with a corporate membership, which covers several people at a lower price per person.</p>
         </div>
 

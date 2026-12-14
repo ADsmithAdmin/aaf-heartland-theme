@@ -261,7 +261,7 @@
   margin-top: 1rem; padding: 0.4rem 0; color: var(--w-cream); font-weight: 600; font-size: 1rem;
   text-decoration: none; text-shadow: 0 1px 10px rgb(31 42 68 / 0.45);
 }
-.w-down svg { width: 18px; height: 18px; flex: none; transition: transform 0.2s ease; }
+.w-down svg { width: 18px; height: 18px; flex: none; margin-right: -3px; transition: transform 0.2s ease; } /* the arrow's blank edge doesn't count toward centring */
 .w-down:hover { color: #fff; }
 .w-down:hover svg { transform: translateY(3px); }
 /* text links with an arrow, in place of see-through buttons */
@@ -279,6 +279,7 @@
 .w-hero .w-lead { color: rgb(255 249 232 / 0.94); text-shadow: 0 1px 14px rgb(20 24 60 / 0.45); margin-inline: auto; }
 .w-when { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0.9rem; color: var(--w-cream); }
 .w-when span + span::before { content: "✦"; color: var(--w-gold); margin-right: 0.9rem; letter-spacing: 0; }
+.w-when > span { margin-right: -0.16em; } /* cancel the letter-spacing after the last letter so each part (and the stars between) sits truly centred */
 
 /* Rotating "entries open soon" seal, the pearl at its heart */
 .seal { position: absolute; z-index: 7; top: clamp(0.5rem, 3vw, 2.5rem); left: clamp(-6rem, -7vw, -1rem); width: clamp(96px, 11vw, 132px); aspect-ratio: 1; }
