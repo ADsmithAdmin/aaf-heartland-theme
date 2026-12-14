@@ -13,16 +13,16 @@
 .wp-page-hero .display { color: var(--white); }
 
 .entry-content { max-width: 72ch; color: var(--ink); }
-.entry-content > * + * { margin-top: 1.1rem; }
-.entry-content h2 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: var(--step-3); line-height: 1; color: var(--navy); margin-top: 2.5rem; }
-.entry-content h3 { font-size: var(--step-2); font-weight: 700; color: var(--navy); margin-top: 2rem; }
-.entry-content h4 { font-size: var(--step-1); font-weight: 700; margin-top: 1.5rem; }
-.entry-content ul, .entry-content ol { padding-left: 1.4rem; display: grid; gap: 0.4rem; }
+.entry-content > * + * { margin-top: 1.4rem; }
+.entry-content h2 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: var(--step-3); line-height: 1; color: var(--navy); margin-top: 3.25rem; }
+.entry-content h3 { font-size: var(--step-2); font-weight: 700; color: var(--navy); margin-top: 2.5rem; }
+.entry-content h4 { font-size: var(--step-1); font-weight: 700; margin-top: 2rem; }
+.entry-content ul, .entry-content ol { padding-left: 1.4rem; display: grid; gap: 0.6rem; }
 .entry-content ul { list-style: disc; }
 .entry-content ol { list-style: decimal; }
-.entry-content blockquote { margin: 1.5rem 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 4px solid var(--berry); color: var(--muted); font-size: var(--step-1); }
+.entry-content blockquote { margin: 2rem 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 4px solid var(--berry); color: var(--muted); font-size: var(--step-1); }
 .entry-content img, .entry-content video { border-radius: var(--radius); }
-.entry-content figure { margin: 1.5rem 0; }
+.entry-content figure { margin: 2rem 0; }
 .entry-content figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 0.5rem; }
 .entry-content table { width: 100%; border-collapse: collapse; }
 .entry-content th, .entry-content td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; }
