@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       <img class="hero-bg" src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-d.jpg' ) ); ?>" alt="" width="1200" height="800">
       <div class="wrap hero-grid" style="grid-template-columns: minmax(0, 1fr)">
         <div class="hero-copy rise" style="max-width: 900px">
-          <h1 id="page-title" class="display h1-page">A local chapter with a <span class="grad-text">national voice.</span></h1>
+          <h1 id="page-title" class="display h1-page">A local chapter with a national voice.</h1>
           <p class="lead">We help the advertising community in Southwest Missouri, Southeast Kansas and the Ozarks grow its skills, celebrate its best work, and make sure the region's many voices show up in that work.</p>
         </div>
       </div>
@@ -89,72 +89,34 @@ if ( ! defined( 'ABSPATH' ) ) {
           <p class="lead">Our board plans the events, runs the American Advertising Awards, and keeps the chapter moving. Every one of them also has a day job in the industry.</p>
         </div>
 
+        <?php /* The board comes from the Board screen in WordPress (inc/board.php). */ ?>
         <div class="board">
+          <?php foreach ( aaf_board_members() as $aaf_m ) : ?>
           <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/lori-fritz.jpg' ) ); ?>" alt="Lori Fritz" width="400" height="400" loading="lazy"></div>
+            <div class="member-photo"><?php
+            if ( $aaf_m['photo'] ) {
+              echo $aaf_m['photo']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by wp_get_attachment_image() or escaped in aaf_board_members().
+            } else {
+              echo '<span class="member-initials" aria-hidden="true">' . esc_html( aaf_initials( $aaf_m['name'] ) ) . '</span>';
+            }
+            ?></div>
             <div class="member-head">
-              <span class="member-role">President</span>
-              <h3 class="member-name">Lori Fritz</h3>
-              <span class="member-org">Sr. Director of Operations, Marlin Connections</span>
+              <?php if ( $aaf_m['role'] ) : ?>
+              <span class="member-role"><?php echo esc_html( $aaf_m['role'] ); ?></span>
+              <?php endif; ?>
+              <h3 class="member-name"><?php echo esc_html( $aaf_m['name'] ); ?></h3>
+              <?php if ( $aaf_m['org'] ) : ?>
+              <span class="member-org"><?php echo esc_html( $aaf_m['org'] ); ?></span>
+              <?php endif; ?>
             </div>
-            <p class="bio">Nearly 30 years in project and production management across print, digital, video, trade shows and events. Lori keeps her eye on the big picture and still finds the small details that make everything run smoother.</p>
-            <a class="link-arrow" href="https://www.linkedin.com/in/lori-m-fritz-3768288/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+            <?php if ( $aaf_m['bio'] ) : ?>
+            <p class="bio"><?php echo esc_html( $aaf_m['bio'] ); ?></p>
+            <?php endif; ?>
+            <?php if ( $aaf_m['link'] ) : ?>
+            <a class="link-arrow" href="<?php echo esc_url( $aaf_m['link'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $aaf_m['link_label'] ); ?> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+            <?php endif; ?>
           </article>
-
-          <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/ken-taylor.jpg' ) ); ?>" alt="Ken Taylor" width="400" height="409" loading="lazy"></div>
-            <div class="member-head">
-              <span class="member-role">Vice President</span>
-              <h3 class="member-name">Ken Taylor</h3>
-              <span class="member-org">President, ADsmith Marketing &amp; Advertising</span>
-            </div>
-            <p class="bio">A marketing veteran of more than 20 years and four agencies, including a long run at Noble &amp; Associates. Ken is active in the Rotary Club of Springfield Southeast and a longtime supporter of the Down Syndrome Group of the Ozarks.</p>
-            <a class="link-arrow" href="https://www.linkedin.com/in/ken-taylor-07a34614" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          </article>
-
-          <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/amy-rinne.jpg' ) ); ?>" alt="Amy Rinne" width="225" height="225" loading="lazy"></div>
-            <div class="member-head">
-              <span class="member-role">Treasurer</span>
-              <h3 class="member-name">Amy Rinne</h3>
-              <span class="member-org">Vice President of Operations</span>
-            </div>
-            <p class="bio">An operations leader with a Master's in Accountancy, known for being organized, efficient and dependable. Off the clock, Amy is usually courtside or on the sidelines cheering on her two kids.</p>
-            <a class="link-arrow" href="https://www.linkedin.com/in/amy-rinne-5a85066/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          </article>
-
-          <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/amy-hietter.jpg' ) ); ?>" alt="Amy Hietter" width="400" height="410" loading="lazy"></div>
-            <div class="member-head">
-              <span class="member-role">Board member</span>
-              <h3 class="member-name">Amy Hietter</h3>
-              <span class="member-org">Director of Client Strategy, ADsmith Marketing &amp; Advertising</span>
-            </div>
-            <p class="bio">Sixteen years in marketing, from in-house director, designer and copywriter to agency strategy for local, regional and national brands. A Missouri State grad and Springfield native, Amy loves a good brainstorm and serves several local nonprofits.</p>
-            <a class="link-arrow" href="https://www.linkedin.com/in/amyhietter/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          </article>
-
-          <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/diana-tyndall.jpg' ) ); ?>" alt="Diana Tyndall" width="400" height="400" loading="lazy"></div>
-            <div class="member-head">
-              <span class="member-role">Board member</span>
-              <h3 class="member-name">Diana Tyndall</h3>
-              <span class="member-org">Owner, Modern Day Marketing</span>
-            </div>
-            <p class="bio">Diana runs a full-service Springfield agency built on 12+ years in media and seven years as marketing director for the Springfield-Greene County Park Board. She serves on the Leadership Springfield board and the GYN Cancer Alliance.</p>
-            <a class="link-arrow" href="https://www.moderndaymarketingllc.com/" target="_blank" rel="noopener">Modern Day Marketing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          </article>
-
-          <article class="member">
-            <div class="member-photo"><img src="<?php echo esc_url( aaf_asset( 'assets/board/megan-shiver.jpg' ) ); ?>" alt="Megan Shiver" width="400" height="400" loading="lazy"></div>
-            <div class="member-head">
-              <span class="member-role">Board member</span>
-              <h3 class="member-name">Megan Shiver</h3>
-              <span class="member-org">Associate Creative Director, Marlin Connections</span>
-            </div>
-            <p class="bio">Graphic designer, animator and illustrator. Megan also runs her own small business making soap.</p>
-            <a class="link-arrow" href="https://www.linkedin.com/in/meganshiver/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          </article>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>

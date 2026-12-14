@@ -9,11 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AAF_THEME_VERSION', '1.2.40' );
+define( 'AAF_THEME_VERSION', '1.2.41' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/directory.php';
+require get_template_directory() . '/inc/board.php';
 require get_template_directory() . '/inc/updater.php';
 
 /**

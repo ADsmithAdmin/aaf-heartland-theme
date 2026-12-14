@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       <img class="hero-bg" src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-a.jpg' ) ); ?>" alt="" width="1000" height="667">
       <div class="wrap hero-grid" style="grid-template-columns: minmax(0, 1fr)">
         <div class="hero-copy rise" style="max-width: 860px">
-          <h1 id="page-title" class="display h1-page">Let's <span class="grad-text">talk.</span></h1>
+          <h1 id="page-title" class="display h1-page">Let's talk.</h1>
           <p class="lead">Questions about membership, the awards or sponsoring? Send a note and a board member will get back to you.</p>
         </div>
       </div>

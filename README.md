@@ -107,6 +107,30 @@ Trash**. The page orders members for you: Corporate Gold, Silver, then Bronze, t
 Professional, then Student, A to Z within each. Anyone who can edit pages (Editors
 and Administrators) can edit the directory.
 
+**Board members (About page)**
+
+The board on the About page is edited under **Board** in the WordPress menu (left side,
+just below Directory). Until anyone is added there, the About page shows the board built
+into the theme.
+
+1. The first time, go to **Board** and click **Import the current board (6 people)** in
+   the blue box. That copies today's board in, photos included, numbered 10, 20, 30 and
+   so on. The About page looks exactly the same afterwards; it just comes from here now.
+2. To change someone, click their name. To add someone, click **Add board member**.
+   - **Title**: their full name.
+   - **Board details**: **Board role** (President, Treasurer, Board member... start
+     typing for suggestions), **Job title and company**, a **Short bio**, and a **Link**
+     (LinkedIn or a website). **Link text** is optional: LinkedIn links say "LinkedIn",
+     anything else shows the website's address unless you type something.
+   - **Photo** (right side): a square headshot, at least 400 x 400 pixels. People
+     without one show their initials.
+   - **Board order** (right side): where they sit on the page, lowest number first. A
+     new person starts at the end; to slot someone between 20 and 30, use 25.
+3. Click **Publish** (or **Update**).
+
+To take someone off the page, switch them to **Draft** or **Move to Trash**. The **Order**
+column on the Board list shows the current running order.
+
 ## 5. Menu (optional)
 
 The header already shows About, Awards, Directory and Contact, plus the Join AAF button.
@@ -261,8 +285,8 @@ are set to reduce motion.
 
 ## Editing the pages later
 
-Members are edited under **Directory** (step 4). Text on the other designed pages lives
-in the theme files, not in the page editor:
+Members are edited under **Directory** and the board under **Board** (step 4). Text on
+the other designed pages lives in the theme files, not in the page editor:
 
 | Page    | File                                  |
 | ------- | ------------------------------------- |

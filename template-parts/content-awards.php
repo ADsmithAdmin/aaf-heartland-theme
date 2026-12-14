@@ -281,7 +281,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
         <div class="tiers">
           <div data-reveal><article class="tier-w gold">
-            <span class="ribbon" aria-hidden="true"></span>
             <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></span>
             <p class="nm">Gold sponsor</p>
             <p class="amt">$1,000</p>
@@ -296,7 +295,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             </ul>
           </article></div>
           <div data-reveal style="--rd: 0.1s"><article class="tier-w silver">
-            <span class="ribbon" aria-hidden="true"></span>
             <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></span>
             <p class="nm">Silver sponsor</p>
             <p class="amt">$750</p>
@@ -311,7 +309,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             </ul>
           </article></div>
           <div data-reveal style="--rd: 0.2s"><article class="tier-w bronze">
-            <span class="ribbon" aria-hidden="true"></span>
             <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></span>
             <p class="nm">Bronze sponsor</p>
             <p class="amt">$500</p>
@@ -322,7 +319,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             </ul>
           </article></div>
           <div data-reveal style="--rd: 0.3s"><article class="tier-w raffle">
-            <span class="ribbon" aria-hidden="true"></span>
             <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></span>
             <p class="nm">Raffle sponsor</p>
             <p class="amt">$300</p>

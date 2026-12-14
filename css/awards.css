@@ -732,7 +732,7 @@
 /* What awards night looks like: three record sleeves, worn like they've been played,
    each with its record standing up out of the open top */
 .sleeves { position: relative; margin-top: clamp(4rem, 3rem + 4vw, 6rem); }
-.sleeves h3 { margin: 0 0 0.6rem; font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; }
+.sleeves h3 { margin: 0 0 calc(0.6rem + 30px); font-family: var(--f-fibra); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; }
 .sleeve-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); }
 .sleeve-row li { padding-top: 27%; } /* room for the record above its sleeve (% of the column's width) */
 .sleeve {
@@ -885,7 +885,7 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
 
 .w-sponsors .w-head { display: grid; gap: 1.35rem; max-width: 760px; }
 .w-sponsors .w-lead { color: rgb(255 249 232 / 0.82); }
-.tiers { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.25rem clamp(1rem, 2vw, 1.5rem); align-items: start; }   /* row gap clears the ribbon (4.4rem above each card) */
+.tiers { margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.25rem clamp(1rem, 2vw, 1.5rem); align-items: start; }   /* 26px + the intro's line spacing = 30px from its text to the tops of the medals (each card's margin-top makes room for its medal); the row gap clears the medals in the next row */
 .tier-w {
   --metal: conic-gradient(from 200deg, #fff2c4, #d8a640, #8f6418, #f6d98a, #b98526, #fff2c4);
   position: relative; padding: 4.4rem 1.4rem 1.6rem; margin-top: 2.6rem;
@@ -900,7 +900,6 @@ a.logo-w:hover { rotate: 0deg; translate: 0 -4px; }
 .medal { position: absolute; top: -2.6rem; left: 50%; translate: -50% 0; width: 84px; aspect-ratio: 1; border-radius: 50%; background: var(--metal); display: grid; place-items: center; box-shadow: 0 10px 18px -6px rgb(60 40 10 / 0.6), inset 0 0 0 5px rgb(255 255 255 / 0.25); }
 .medal::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--metal); rotate: 180deg; box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25); }
 .medal svg { position: relative; width: 34px; height: 34px; color: rgb(255 255 255 / 0.92); filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)); }
-.ribbon { position: absolute; top: -4.4rem; left: 50%; translate: -50% 0; width: 46px; height: 40px; background: linear-gradient(90deg, var(--w-red) 0 33%, var(--w-cream) 33% 66%, var(--w-red) 66%); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); }
 .tier-w:hover .medal { animation: coin 1s cubic-bezier(0.3, 0.7, 0.3, 1); }
 .tier-w .nm { margin: 0; text-align: center; font-family: var(--f-goth); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .tier-w .amt { margin: 0.3rem 0 1rem; text-align: center; font-family: var(--f-fibra); font-size: clamp(2.2rem, 1.8rem + 1.2vw, 2.8rem); line-height: 1; }

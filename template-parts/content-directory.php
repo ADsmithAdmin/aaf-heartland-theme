@@ -20,7 +20,7 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 		<img class="hero-bg" src="<?php echo esc_url( aaf_asset( 'assets/photos/show-2024-b.jpg' ) ); ?>" alt="" width="1200" height="800">
 		<div class="wrap hero-grid" style="grid-template-columns: minmax(0, 1fr)">
 			<div class="hero-copy rise" style="max-width: 860px">
-				<h1 id="page-title" class="display h1-page">Member <span class="grad-text">directory.</span></h1>
+				<h1 id="page-title" class="display h1-page">Member directory.</h1>
 				<p class="lead">The agencies, studios, freelancers and students behind the work in Southwest Missouri, Southeast Kansas and the Ozarks. Find a partner, hire local talent or just say hello.</p>
 			</div>
 		</div>
@@ -161,7 +161,7 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 					<p style="color: var(--muted)">Join AAF Heartland, then send the board your logo or headshot, a short profile and how people should reach you. Already listed? Send us any changes.</p>
 				</div>
 				<div class="btn-row">
-					<a class="btn" href="<?php echo esc_url( home_url( '/#membership' ) ); ?>">Become a member <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+					<a class="btn" href="<?php echo esc_url( home_url( '/#membership' ) ); ?>">Become a member</a>
 					<a class="link-arrow" href="<?php echo esc_attr( $aaf_update ); ?>">Update my listing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
 				</div>
 			</div>
