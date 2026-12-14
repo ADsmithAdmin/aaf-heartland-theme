@@ -30,7 +30,6 @@ get_header();
 					?>
 				</h1>
 			</div>
-			<div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 		</section>
 		<section class="section bg-paper">
 			<div class="wrap">

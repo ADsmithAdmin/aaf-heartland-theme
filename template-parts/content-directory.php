@@ -24,7 +24,6 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 				<p class="lead">The agencies, studios, freelancers and students behind the work in Southwest Missouri, Southeast Kansas and the Ozarks. Find a partner, hire local talent or just say hello.</p>
 			</div>
 		</div>
-		<div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 	</section>
 
 	<section class="section bg-paper dir" aria-label="Directory">

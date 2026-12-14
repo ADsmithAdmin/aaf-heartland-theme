@@ -17,7 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
           <p class="lead">Questions about membership, the awards or sponsoring? Send a note and a board member will get back to you.</p>
         </div>
       </div>
-      <div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     </section>
 
     <section class="section bg-paper" aria-label="Contact options">

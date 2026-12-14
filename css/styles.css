@@ -135,22 +135,28 @@ main :focus-visible { outline-color: var(--burgundy); }
 .prose { max-width: 65ch; display: grid; gap: 1.4rem; color: var(--muted); }
 .prose strong { color: var(--ink); }
 
+/* Headline highlight in the gradient of the middle "a" of the AAF Heartland logo: cyan,
+   navy, purple, plum, red. The logo's navy, purple and plum are lifted just enough to read
+   on the dark hero (3:1); its cyan and red are used as they are. */
 .grad-text {
-  background: var(--spectrum-light);
+  --g-cyan: #21b8de; --g-navy: #3971c4; --g-purple: #965d9f; --g-plum: #be496a; --g-red: #e02931;
+  background: linear-gradient(90deg, var(--g-cyan), var(--g-navy) 25%, var(--g-purple) 50%, var(--g-plum) 75%, var(--g-red));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Headline highlight: the gradient flows continuously through teal, champagne and rose.
-   The image is twice the word's width and holds two identical cycles, so sliding
-   it by one width loops with no visible seam. Static for reduced-motion users. */
+/* The gradient flows continuously, cyan to red and back. The image is twice the word's
+   width and holds two identical cycles, so sliding it by one width loops with no visible
+   seam. Static for reduced-motion users. */
 @media (prefers-reduced-motion: no-preference) {
   .grad-text {
     background-image: linear-gradient(90deg,
-      var(--glow-teal) 0%, var(--glow-blush) 12.5%, var(--glow-rose) 25%, var(--glow-blush) 37.5%,
-      var(--glow-teal) 50%, var(--glow-blush) 62.5%, var(--glow-rose) 75%, var(--glow-blush) 87.5%,
-      var(--glow-teal) 100%);
+      var(--g-cyan) 0%, var(--g-navy) 6.25%, var(--g-purple) 12.5%, var(--g-plum) 18.75%, var(--g-red) 25%,
+      var(--g-plum) 31.25%, var(--g-purple) 37.5%, var(--g-navy) 43.75%,
+      var(--g-cyan) 50%, var(--g-navy) 56.25%, var(--g-purple) 62.5%, var(--g-plum) 68.75%, var(--g-red) 75%,
+      var(--g-plum) 81.25%, var(--g-purple) 87.5%, var(--g-navy) 93.75%,
+      var(--g-cyan) 100%);
     background-size: 200% 100%;
     animation: grad-flow 5s linear infinite;
   }
@@ -359,7 +365,7 @@ body::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: var(--film) 0 0 / 200px; mix-blend-mode: overlay; opacity: 0.18;
 }
-.hero > .wrap, .hero > .colorbar { position: relative; z-index: 2; }
+.hero > .wrap { position: relative; z-index: 2; }
 .hero::before { z-index: 1; }
 /* Event photo behind the hero, toned into the brand gradient */
 .hero-bg {
@@ -868,18 +874,22 @@ input:user-invalid, textarea:user-invalid { border-color: var(--berry); }
 }
 
 /* =====================================================================
-   Main site: burgundy instead of teal, and noisy black instead of white.
+   Main site: the colours of the AAF Heartland logo (cyan, navy, purple, plum, red) with
+   champagne as the light accent, on noisy black instead of white.
    Every page but the Awards page (body.weird keeps its own colours).
    ===================================================================== */
 body:not(.weird) {
   color-scheme: dark;
-  /* burgundy leads; a darker teal is the accent (links, labels, gradients) */
-  --deep:   #3a0a1c;   /* dark burgundy: footer, colour bar */
-  --teal:   #1a8f8f;   /* darker teal: links and accents, readable on black */
-  --glow-teal: #3fb0a8;   /* teal on the dark heroes and for hovers */
-  --glow-rose: #2fa39b;   /* the old pink accents turn teal too */
-  --tint-teal:  #2b0f1a;
-  --tint-berry: #3a0d1f;
+  /* the logo's colours take over the brand roles */
+  --deep:     #142240;   /* dark logo navy: colour bar, photo grounds */
+  --teal:     #21b8de;   /* logo cyan: links, labels and accents */
+  --glow-teal: #6fd3ef;  /* light cyan */
+  --glow-rose: #4fc3e3;  /* small icons and the focus ring: cyan */
+  --burgundy: #a03956;   /* logo plum: featured tier, selected filter, glows */
+  --berry:    #e02931;   /* logo red */
+  --wine:     #2a1838;   /* dark logo purple: gradient grounds */
+  --tint-teal:  #0f1b2f;
+  --tint-berry: #3a0c12;
   /* the light paper becomes noisy black, so its text turns light */
   --paper:   #0a0809;
   --surface: #151012;   /* cards */
@@ -892,10 +902,13 @@ body:not(.weird) {
   /* gradients built from the colours above are re-declared so they pick up the new values */
   --spectrum: linear-gradient(90deg, var(--deep) 0%, var(--teal) 34%, var(--burgundy) 70%, var(--berry) 100%);
   --spectrum-light: linear-gradient(90deg, var(--glow-teal), var(--glow-blush) 50%, var(--glow-rose));
+  /* heroes and the dark band run like the logo's "a": cyan from the bottom left, plum and red
+     from the top right, over dark purple into dark navy */
   --grad-dark:
-    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--burgundy) 70%, transparent), transparent 65%),
-    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, #0d7377 45%, transparent), transparent 65%),
-    linear-gradient(160deg, var(--wine), #1a0a12 55%, #04232b);   /* the Awards recap gradient, teal glow and all */
+    radial-gradient(40% 50% at 100% 0%, color-mix(in srgb, var(--berry) 38%, transparent), transparent 70%),
+    radial-gradient(65% 75% at 100% 0%, color-mix(in srgb, var(--burgundy) 55%, transparent), transparent 66%),
+    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, var(--teal) 30%, transparent), transparent 66%),
+    linear-gradient(160deg, var(--wine), #0f0c1a 55%, #0b1b33);
   --noise-black-lift: linear-gradient(rgb(17 13 15 / 0.9), rgb(17 13 15 / 0.9)), var(--film) 0 0 / 200px, #110d0f;
   background: var(--noise-black);
 }
@@ -903,7 +916,7 @@ body:not(.weird) .bg-paper { background: var(--noise-black); }
 body:not(.weird) .bg-surface { background: var(--noise-black-lift); }
 
 /* things that used navy as a fill: now burgundy */
-body:not(.weird) .btn-navy { --btn-bg: var(--burgundy); }
+body:not(.weird) .btn-navy { --btn-bg: #25497f; }   /* logo navy */
 body:not(.weird) .btn-outline {
   --btn-bg: var(--surface); --btn-top: color-mix(in srgb, var(--surface) 70%, #fff 6%);
   --btn-fg: var(--navy); --btn-ring: color-mix(in srgb, var(--teal) 70%, transparent); --btn-glow: transparent;
@@ -911,16 +924,17 @@ body:not(.weird) .btn-outline {
 body:not(.weird) .btn-outline:hover { --btn-bg: var(--burgundy); --btn-top: color-mix(in srgb, var(--burgundy) 80%, #fff); --btn-ring: transparent; --btn-glow: color-mix(in srgb, var(--burgundy) 50%, transparent); }
 body:not(.weird) .tier-featured { background: linear-gradient(160deg, var(--burgundy), var(--wine)); border-color: color-mix(in srgb, var(--burgundy) 70%, #fff 10%); }
 body:not(.weird) .photo { background: var(--deep); }
-body:not(.weird) .photo figcaption { background: linear-gradient(transparent, rgb(20 6 12 / 0.85)); }
+body:not(.weird) .photo figcaption { background: linear-gradient(transparent, rgb(10 12 24 / 0.85)); }
 body:not(.weird) .dir-chip[aria-pressed="true"], body:not(.weird) .dir-thumb {
   background: linear-gradient(color-mix(in srgb, var(--burgundy) 82%, #fff), var(--burgundy));
   box-shadow: inset 0 1px 0 #ffffff4d, inset 0 -2px 0 #0003, 0 1px 2px #0005, 0 6px 16px -6px color-mix(in srgb, var(--burgundy) 60%, transparent);
 }
 body:not(.weird) .dir-card:hover { box-shadow: 0 22px 44px -30px rgb(0 0 0 / 0.8); }
-body:not(.weird) .checklist li:nth-child(5n+1) { --sw: var(--glow-teal); }
+body:not(.weird) .checklist li:nth-child(5n+1) { --sw: var(--teal); }
 body:not(.weird) .checklist li:nth-child(5n+2) { --sw: var(--glow-blush); }
+body:not(.weird) .checklist li:nth-child(5n+3) { --sw: #965d9f; }
 body:not(.weird) .checklist li:nth-child(5n+4) { --sw: var(--berry); }
-body:not(.weird) .checklist li:nth-child(5n+5) { --sw: #0d7377; }
+body:not(.weird) .checklist li:nth-child(5n+5) { --sw: #be496a; }
 
 /* forms on black */
 body:not(.weird) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23faf7f2' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); }
@@ -932,14 +946,14 @@ body:not(.weird) .copy-btn {
 }
 body:not(.weird) .skip-link { color: var(--wine); }
 
-/* the homepage ticket's glass takes a burgundy tint */
+/* the homepage ticket's glass takes a navy tint */
 body:not(.weird) .ticket::after {
   background:
     linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 38%, rgb(255 255 255 / 0.02) 70%, rgb(255 255 255 / 0.06)),
-    rgb(40 8 20 / 0.3);
+    rgb(16 22 44 / 0.3);
 }
 
-/* raspberry text is too dark on black: role labels take the teal accent; hovers turn champagne */
+/* role labels take the cyan accent; hovers turn champagne */
 body:not(.weird) .member-role { color: var(--teal); }
 /* :where() keeps these as light as the rules they replace, so buttons and nav links keep their own hovers */
 :where(body:not(.weird)) a:hover { color: var(--glow-blush); }
@@ -953,8 +967,8 @@ body:not(.weird) .site-header { background: var(--noise-black); }
 @media (max-width: 880px) { body:not(.weird) .nav { background: var(--noise-black); } }
 
 /* Buttons, arrow links and hovers take the champagne at the centre of the colour bar
-   (--glow-blush), with dark burgundy lettering on the buttons (navy-role buttons stay burgundy) */
-body:not(.weird) { --ink-on-champagne: #2a0a16; --champagne-deep: #ecb59a; --champagne-light: #ffe6d9; }
+   (--glow-blush), with dark navy lettering on the buttons (navy-role buttons are logo navy) */
+body:not(.weird) { --ink-on-champagne: #1a1f36; --champagne-deep: #ecb59a; --champagne-light: #ffe6d9; }
 body:not(.weird) .btn:not(.btn-navy):not(.btn-outline) {
   --btn-bg: var(--glow-blush); --btn-top: color-mix(in srgb, var(--glow-blush) 70%, #fff); --btn-fg: var(--ink-on-champagne);
   --btn-glow: color-mix(in srgb, var(--glow-blush) 40%, transparent);
@@ -968,13 +982,14 @@ body:not(.weird) .badge { background: var(--glow-blush); color: var(--ink-on-cha
 body:not(.weird) .link-arrow, body:not(.weird) .dark .link-arrow { color: var(--navy); }
 body:not(.weird) .link-arrow:hover, body:not(.weird) .dark .link-arrow:hover { color: var(--glow-blush); }
 
-/* homepage hero: the teal glow reaches much further in from the bottom left; a darker,
-   neutral wash (below) sits over the gradient and photo without hiding the teal */
+/* homepage hero: the cyan glow reaches much further in from the bottom left; a darker,
+   neutral wash (below) sits over the gradient and photo without hiding it */
 body:not(.weird) .hero:not(.page-hero) {
   background:
-    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--burgundy) 70%, transparent), transparent 65%),
-    radial-gradient(95% 120% at 0% 100%, color-mix(in srgb, #0d7377 72%, transparent), transparent 74%),
-    linear-gradient(160deg, var(--wine), #1a0a12 55%, #04232b);
+    radial-gradient(40% 50% at 100% 0%, color-mix(in srgb, var(--berry) 38%, transparent), transparent 70%),
+    radial-gradient(65% 75% at 100% 0%, color-mix(in srgb, var(--burgundy) 55%, transparent), transparent 66%),
+    radial-gradient(95% 120% at 0% 100%, color-mix(in srgb, var(--teal) 42%, transparent), transparent 74%),
+    linear-gradient(160deg, var(--wine), #0f0c1a 55%, #0b1b33);
 }
 /* every page header (with or without a photo) takes the same darker wash */
 body:not(.weird) .hero::after {

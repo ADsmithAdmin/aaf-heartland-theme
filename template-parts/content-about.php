@@ -17,7 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
           <p class="lead">We help the advertising community in Southwest Missouri, Southeast Kansas and the Ozarks grow its skills, celebrate its best work, and make sure the region's many voices show up in that work.</p>
         </div>
       </div>
-      <div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     </section>
 
     <!-- Mission -->

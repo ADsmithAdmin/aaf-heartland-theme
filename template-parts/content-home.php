@@ -38,7 +38,6 @@ if ( ! defined( 'ABSPATH' ) ) {
           <a class="ticket-link" href="<?php echo esc_url( aaf_page_url( 'awards' ) ); ?>"><span class="visually-hidden">See the 2027 Ad Awards</span></a>
         </aside>
       </div>
-      <div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     </section>
 
     <!-- Why join -->

@@ -26,7 +26,6 @@ get_header();
 			<div class="wrap">
 				<h1 id="page-title" class="display h1-page"><?php the_title(); ?></h1>
 			</div>
-			<div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 		</section>
 		<section class="section bg-paper">
 			<div class="wrap">

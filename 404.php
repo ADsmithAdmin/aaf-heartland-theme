@@ -19,7 +19,6 @@ get_header();
 				<p class="lead" style="margin-top: 1rem"><?php esc_html_e( "That page may have moved. Try the menu above, or head home.", 'aaf-heartland' ); ?></p>
 				<div class="btn-row" style="margin-top: 1.5rem"><a class="btn" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to home', 'aaf-heartland' ); ?></a></div>
 			</div>
-			<div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 		</section>
 	</main>
 <?php
