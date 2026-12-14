@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AAF_THEME_VERSION', '1.2.45' );
+define( 'AAF_THEME_VERSION', '1.2.46' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -97,7 +97,7 @@ add_action(
 		echo "<script>document.documentElement.classList.add('js');</script>\n";
 
 		$view = aaf_view();
-		echo '<meta name="theme-color" content="' . ( 'awards' === $view ? '#223b65' : '#02394a' ) . '">' . "\n";
+		echo '<meta name="theme-color" content="' . ( 'awards' === $view ? '#223b65' : '#0a0809' ) . '">' . "\n";
 
 		$seo_plugin = defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
 		$descriptions = array(
@@ -119,6 +119,9 @@ add_action(
 		if ( ! has_site_icon() ) {
 			echo '<link rel="icon" href="' . esc_url( aaf_asset( 'assets/favicon.png' ) ) . '">' . "\n";
 		}
+
+		// The navigation's poster capitals, on every page.
+		echo '<link rel="preload" href="' . esc_url( aaf_asset( 'fonts/gotham-medium.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 
 		if ( 'awards' === $view ) {
 			// Only the lettering used near the top of the page. The script face

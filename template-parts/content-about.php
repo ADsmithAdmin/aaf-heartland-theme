@@ -86,7 +86,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       <div class="wrap">
         <div class="section-head">
           <h2 id="board-title" class="h2">The volunteers who run the chapter.</h2>
-          <p class="lead">Our board plans the events, runs the American Advertising Awards, and keeps the chapter moving. Every one of them also has a day job in the industry.</p>
+          <p class="lead">Our board plans the events, runs the American Advertising Awards, and keeps the chapter moving. Each one is an expert in the industry, and together they bring decades of combined experience.</p>
         </div>
 
         <?php /* The board comes from the Board screen in WordPress (inc/board.php). */ ?>

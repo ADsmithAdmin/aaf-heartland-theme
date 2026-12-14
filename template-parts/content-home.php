@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
 
         <aside class="ticket" data-press aria-label="Save the date: 2027 American Advertising Awards">
-          <img class="ticket-art" src="<?php echo esc_url( aaf_asset( 'assets/photos/awards-2027-art.jpg' ) ); ?>" alt="Let's Make It Weird: 2027 American Advertising Awards" width="1600" height="500">
+          <img class="ticket-logo" src="<?php echo esc_url( aaf_asset( 'assets/weird/lockup.svg' ) ); ?>" alt="Let's Make It Weird" width="236" height="131">
           <h2 class="visually-hidden">AAF Heartland American Advertising Awards 2027: Let's Make It Weird</h2>
-          <p class="ticket-date"><span class="day">Saturday</span><span class="date">March 6, 2027</span></p>
+          <p class="ticket-date"><span class="date">March 6, 2027</span></p>
           <dl class="schedule">
             <div><dt>Social hour</dt><dd>5:30–6:30 pm</dd></div>
             <div><dt>Dinner</dt><dd>6:30 pm</dd></div>
@@ -35,7 +35,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10z"/><circle cx="10" cy="8" r="2"/></svg>
             The Diamond Room, Springfield, MO
           </p>
-          <p class="countdown" data-countdown="<?php echo esc_attr( aaf_opt( 'event_datetime' ) ); ?>"><strong>96</strong> days to showtime</p>
           <a class="ticket-link" href="<?php echo esc_url( aaf_page_url( 'awards' ) ); ?>"><span class="visually-hidden">See the 2027 Ad Awards</span></a>
         </aside>
       </div>
@@ -170,22 +169,20 @@ if ( ! defined( 'ABSPATH' ) ) {
           <p class="lead">Professional and student entries for the 2027 American Advertising Awards are open now. Read the 2026–27 rules before you enter. This season includes new guidance on AI-generated content.</p>
           <div class="btn-row">
             <?php aaf_entry_buttons( 'btn', 'btn' ); ?>
-            <a class="link-arrow" href="<?php echo esc_url( aaf_page_url( 'awards', 'rules' ) ); ?>">Rules and details <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           </div>
 <?php else : ?>
           <h2 id="awards-band-title" class="h2">Entries open soon. The rules are out now.</h2>
           <p class="lead">Read the 2026–27 rules before you build your entries. This season includes new guidance on AI-generated content.</p>
           <div class="btn-row">
             <a class="btn" href="<?php echo esc_url( aaf_page_url( 'awards' ) ); ?>">See awards details</a>
-            <a class="link-arrow" href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">Professional rules (PDF) <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           </div>
 <?php endif; ?>
         </div>
         <div>
           <ul class="link-list">
+            <li><a href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">Professional rules <span class="row-end"><span class="meta">PDF</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-8 8"/></svg></span></a></li>
+            <li><a href="<?php echo esc_url( aaf_opt( 'rules_student_pdf' ) ); ?>" target="_blank" rel="noopener">Student rules <span class="row-end"><span class="meta">PDF</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-8 8"/></svg></span></a></li>
             <li><a href="<?php echo esc_url( aaf_opt( 'recap_book_url' ) ); ?>" target="_blank" rel="noopener">2026 Winners Book <span class="row-end"><span class="meta">Adobe</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-8 8"/></svg></span></a></li>
-            <li><a href="<?php echo esc_url( aaf_opt( 'recap_photos_url' ) ); ?>" target="_blank" rel="noopener">Award show photos <span class="row-end"><span class="meta">Facebook</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-8 8"/></svg></span></a></li>
-            <li><a href="<?php echo esc_url( aaf_opt( 'recap_flickr_url' ) ); ?>" target="_blank" rel="noopener">Full-resolution photos <span class="row-end"><span class="meta">Flickr</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-8 8"/></svg></span></a></li>
           </ul>
         </div>
       </div>

@@ -6,8 +6,6 @@
    switched off for people who ask for reduced motion.
    ===================================================================== */
 
-@font-face { font-family: "Fibra One Alt"; src: url("../fonts/fibra-one-alt.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Gotham Medium"; src: url("../fonts/gotham-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Divine Rhapsody"; src: url("../fonts/divine-rhapsody.woff2") format("woff2"); font-display: swap; }
 
 .weird {
@@ -31,8 +29,6 @@
   /* tie-ins with the rest of the site */
   --w-wine: #4a0d22;
 
-  --f-fibra: "Fibra One Alt", "Hanken Grotesk", system-ui, sans-serif;
-  --f-goth: "Gotham Medium", "Hanken Grotesk", system-ui, sans-serif;
   --f-script: "Divine Rhapsody", "Snell Roundhand", cursive;
 
   --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 23.8 L26 6.2 L57 10.1 L72 15.1 L99 24.2 L115 24.2 L147 11.8 L181 7.7 L207 8.9 L222 12.9 L240 10.7 L271 12.3 L303 16.1 L334 10.7 L367 16.5 L398 26.3 L426 28.1 L447 14.1 L468 10.7 L498 29.6 L535 27.9 L551 10.5 L570 21.5 L599 24.1 L634 11.3 L666 22.0 L691 28.7 L719 11.5 L741 29.1 L757 8.2 L780 27.9 L806 21.1 L834 21.5 L851 27.2 L889 18.4 L910 25.2 L939 9.5 L965 20.7 L992 20.1 L1017 26.9 L1035 9.5 L1056 15.0 L1088 12.8 L1102 13.3 L1127 23.9 L1163 7.4 L1200 23.8 L1200 40 Z'/%3E%3C/svg%3E");
@@ -97,15 +93,10 @@
 .js .weird .site-header:not(.is-stuck):not([data-open]) .brand { color: var(--w-cream); }
 .js .weird .site-header:not(.is-stuck):not([data-open]) .brand::after { opacity: 0; }
 
-/* links in the poster's tracked capitals */
-.weird .site-header .nav a:not(.btn) {
-  font: 500 0.76rem/1 var(--f-goth); letter-spacing: 0.16em; text-transform: uppercase;
-  padding: 0.75rem 0.85rem; color: currentColor; opacity: 0.78; background: none;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
-}
-.weird .site-header .nav a:not(.btn):hover { opacity: 1; background: color-mix(in srgb, currentColor 9%, transparent); }
-.weird .site-header .nav a[aria-current="page"] { opacity: 1; }
-.weird .site-header .nav a[aria-current="page"]::after { left: 0.85rem; right: 0.85rem; bottom: 0.3rem; height: 2px; background: var(--w-red); transition: background-color 0.35s ease; }
+/* the footer is the same noisy black as the rest of the site's, with its off-white lettering */
+.weird .site-footer { --on-dark: #f6f2ed; --on-dark-muted: #e0dbd5; }
+/* the links share the site's poster capitals (styles.css); here the underline turns red on the paper */
+.weird .site-header .nav a[aria-current="page"]::after { background: var(--w-red); transition: background-color 0.35s ease; }
 .js .weird .site-header:not(.is-stuck):not([data-open]) .nav a[aria-current="page"]::after { background: var(--w-gold); }
 /* "Join AAF": no button, just bolder lettering that shimmers with the home page's
    gradient (teal, champagne, rose) on the sky, and with deeper shades of the same
@@ -155,11 +146,8 @@
     border-top: 2px dotted rgb(34 59 101 / 0.3);
     box-shadow: 0 30px 50px -24px rgb(24 20 40 / 0.6);
   }
-  .weird .site-header .nav a:not(.btn) {
-    font: 400 1.7rem/1 var(--f-fibra); letter-spacing: 0.01em; padding: 0.7rem 0.4rem; border-radius: 8px; color: var(--w-navy); opacity: 1;
-  }
+  .weird .site-header .nav a:not(.btn) { color: var(--w-navy); }
   .weird .site-header .nav a[aria-current="page"] { color: var(--w-red); }
-  .weird .site-header .nav a[aria-current="page"]::after { display: none; }
   .weird .site-header .nav .btn { margin: 0; padding: 0.7rem 0.4rem; font-size: 2.1rem; letter-spacing: 0.03em; align-self: flex-start; }
   .weird .site-header .nav .btn::after { left: 0.4rem; right: 0.4rem; bottom: 0.25rem; }
 }
@@ -281,14 +269,10 @@
 .w-when span + span::before { content: "✦"; color: var(--w-gold); margin-right: 0.9rem; letter-spacing: 0; }
 .w-when > span { margin-right: -0.16em; } /* cancel the letter-spacing after the last letter so each part (and the stars between) sits truly centred */
 
-/* Rotating "entries open soon" seal, the pearl at its heart */
-.seal { position: absolute; z-index: 7; top: clamp(0.5rem, 3vw, 2.5rem); left: clamp(-6rem, -7vw, -1rem); width: clamp(96px, 11vw, 132px); aspect-ratio: 1; }
-.seal svg { width: 100%; height: 100%; overflow: visible; animation: spin-t 22s linear infinite; }
-.seal text { font-family: var(--f-goth); font-size: 10.2px; letter-spacing: 0.24em; fill: var(--w-cream); text-transform: uppercase; }
-.seal img { position: absolute; inset: 27%; width: 46%; border-radius: 50%; box-shadow: 0 4px 10px rgb(0 0 0 / 0.35); animation: pearl-breathe 5s ease-in-out infinite; }
-
 /* hero collage */
-.l-moon   { top: 8%;  left: 6%;  width: clamp(64px, 7vw, 110px); --z: 1; }
+/* the moon: 15vw up to 240px, and never wider than the sky left of the logo allows
+   (the logo starts at 50vw - 300px; 47vw - 332px keeps about 32px clear) */
+.l-moon   { top: 8%;  left: 3vw; width: clamp(64px, min(15vw, 47vw - 332px), 240px); --z: 1; }
 .l-moon img { position: relative; border-radius: 50%; }
 .l-moon::before { /* glow: a soft halo that breathes (opacity and scale only, so no filter to repaint) */
   content: ""; position: absolute; inset: -32%; border-radius: 50%; pointer-events: none;
@@ -958,7 +942,6 @@
    Keyframes
    ===================================================================== */
 @keyframes spin { to { rotate: 360deg; } }
-@keyframes spin-t { to { transform: rotate(360deg); } } /* for svg, which can only hand transform to the graphics card */
 @keyframes drift { from { translate: -3% 0; } to { translate: 3% -2%; } }
 @keyframes swing { from { rotate: -7deg; } to { rotate: 7deg; } }
 @keyframes swim {
@@ -1051,14 +1034,14 @@
   .ticket-w { --stub: 92px; rotate: -1deg; }
   .stub-script { font-size: 1.6rem; }
   .stub-time { font-size: 1.15rem; }
-  .seal { position: relative; order: -1; left: auto; top: auto; width: 78px; margin-bottom: -0.4rem; }
   .l-glove { width: 124vw; left: -44vw; bottom: -10px; --z: 2; }
   .l-cloud3 { --z: 2; }
   .l-cloud2 { bottom: 5%; } /* down beside the hand, clear of the buttons */
   .w-hero { padding-bottom: 9rem; }
+  .weird .w-hero { padding-top: calc(clamp(3rem, 2rem + 4vw, 5rem) + var(--header-h) + 88px); } /* a band above the logo for the moon */
   .l-fish { top: auto; bottom: 3%; right: 1%; width: 30vw; }
   .l-watch { right: 2%; width: 54px; }
-  .l-moon { top: 3%; left: 3%; }
+  .l-moon { top: 3%; left: 3%; width: 96px; }
   .l-cow { width: 120px; top: 2%; right: -2%; }
   .l-tv { width: 120px; left: -2%; bottom: 1%; }
   .l-flowers { top: 0.6rem; left: -0.8rem; width: 84px; }

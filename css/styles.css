@@ -5,6 +5,10 @@
    color bar between bands and a liquid-glass event ticket in the hero.
    ===================================================================== */
 
+/* The 2027 poster faces used site-wide by the navigation (the Awards page uses more of them) */
+@font-face { font-family: "Fibra One Alt"; src: url("../fonts/fibra-one-alt.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gotham Medium"; src: url("../fonts/gotham-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
   color-scheme: light;
 
@@ -34,12 +38,21 @@
   --glow-rose:  #f394b0;
 
   --spectrum: linear-gradient(90deg, var(--deep) 0%, var(--teal) 34%, var(--burgundy) 70%, var(--berry) 100%);
+  --wine: #4a0d22;   /* dark burgundy: leads the dark gradients */
+  /* The dark gradient for heroes and dark bands (the Awards page's 2026 recap): dark burgundy
+     leading, a burgundy glow top right and a teal glow bottom left */
+  --grad-dark:
+    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--burgundy) 70%, transparent), transparent 65%),
+    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, var(--teal) 45%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--wine), #1a0a12 55%, #04232b);
   --spectrum-light: linear-gradient(90deg, var(--glow-teal), var(--glow-blush) 50%, var(--glow-rose));
 
   /* Type */
   --f-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
   --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: "DM Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --f-fibra: "Fibra One Alt", "Hanken Grotesk", system-ui, sans-serif;   /* the 2027 poster faces, */
+  --f-goth: "Gotham Medium", "Hanken Grotesk", system-ui, sans-serif;     /* used by the navigation */
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
@@ -51,6 +64,8 @@
 
   /* light film grain (all pages):  fine grey noise, lighter and darker in equal measure */
   --film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* film grain under a near-black veil: black that is not flat (nav, sections, footer) */
+  --noise-black: linear-gradient(rgb(10 8 9 / 0.9), rgb(10 8 9 / 0.9)), var(--film) 0 0 / 200px, #0a0809;
   --radius: 14px;
   --wrap: 1180px;
   --gutter: 20px;
@@ -269,21 +284,21 @@ body::before {
 }
 
 .nav { display: flex; align-items: center; gap: 0.25rem; }
+/* Links in the 2027 poster's tracked capitals (the Awards page sets the standard) */
 .nav a:not(.btn) {
   position: relative;
-  padding: 0.6rem 0.9rem;
+  padding: 0.75rem 0.85rem;
   border-radius: 999px;
-  color: var(--on-dark-muted);
-  font-weight: 600;
-  font-size: 0.97rem;
+  color: currentColor; opacity: 0.78;
+  font: 500 0.76rem/1 var(--f-goth); letter-spacing: 0.16em; text-transform: uppercase;
   text-decoration: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
-.nav a:not(.btn):hover { color: var(--white); background: rgba(255, 255, 255, 0.07); }
-.nav a[aria-current="page"] { color: var(--white); }
+.nav a:not(.btn):hover { opacity: 1; background: color-mix(in srgb, currentColor 9%, transparent); }
+.nav a[aria-current="page"] { opacity: 1; }
 .nav a[aria-current="page"]::after {
-  content: ""; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.25rem; height: 2px;
-  background: var(--spectrum-light); border-radius: 2px;
+  content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.3rem; height: 2px;
+  background: #daa33f; border-radius: 2px;   /* the poster gold */
 }
 .nav .btn { margin-left: 0.6rem; }
 /* No glow in the header: it reached past the bar onto the page and shifted on hover and press */
@@ -319,8 +334,9 @@ body::before {
     box-shadow: 0 24px 40px -20px rgba(2, 20, 40, 0.6);
   }
   .site-header[data-open] .nav { display: flex; }
-  .nav a:not(.btn) { padding: 0.85rem 0.75rem; border-radius: 10px; font-size: 1.05rem; }
-  .nav a[aria-current="page"]::after { left: 0.75rem; right: auto; width: 28px; bottom: 0.45rem; }
+  .nav a:not(.btn) { font: 400 1.7rem/1 var(--f-fibra); letter-spacing: 0.01em; padding: 0.7rem 0.4rem; border-radius: 8px; opacity: 1; }
+  .nav a[aria-current="page"] { color: #daa33f; }
+  .nav a[aria-current="page"]::after { display: none; }
   .nav .btn { margin: 0.5rem 0 0; }
 }
 
@@ -337,11 +353,7 @@ body::before {
 .hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(55% 75% at 88% 8%, color-mix(in srgb, var(--burgundy) 62%, transparent), transparent 62%),
-    radial-gradient(45% 65% at 62% 108%, color-mix(in srgb, var(--berry) 30%, transparent), transparent 62%),
-    radial-gradient(55% 80% at 0% 100%, color-mix(in srgb, var(--teal) 55%, transparent), transparent 62%),
-    linear-gradient(160deg, var(--deep) 10%, #04222c 55%, #1c0915 100%);
+  background: var(--grad-dark);
 }
 .hero::before { /* light film grain, the same as the Awards page */
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -361,7 +373,7 @@ body::before {
 }
 .hero:has(.hero-bg)::after { /* keep text legible over the photo */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(100deg, color-mix(in srgb, var(--deep) 88%, transparent) 0%, color-mix(in srgb, var(--deep) 55%, transparent) 55%, transparent 100%);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--wine) 88%, transparent) 0%, color-mix(in srgb, var(--wine) 55%, transparent) 55%, transparent 100%);
 }
 .hero-grid {
   display: grid;
@@ -443,9 +455,8 @@ body::before {
 }
 .ticket-link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .ticket-link:focus-visible { outline: 3px solid var(--glow-teal); outline-offset: 4px; }
-.ticket-art { width: 100%; height: auto; aspect-ratio: 16 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--on-dark-line); }
+.ticket-logo { display: block; width: 100%; height: auto; } /* the "Let's Make It Weird" logo from the Awards page */
 .ticket-date { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-.ticket-date .day { font: 500 0.8rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--glow-rose); }
 .ticket-date .date { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); line-height: 1; color: var(--white); text-transform: uppercase; }
 .schedule { margin: 0; display: grid; border-top: 1px dashed var(--on-dark-line); }
 .schedule div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--on-dark-line); }
@@ -505,10 +516,7 @@ body::before {
 
 /* ---------- Dark band ---------- */
 .band-dark {
-  background:
-    radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--burgundy) 55%, transparent), transparent 60%),
-    radial-gradient(50% 80% at 0% 100%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 60%),
-    linear-gradient(135deg, #1c0915, var(--deep));
+  background: var(--grad-dark);
   color: var(--on-dark);
 }
 .band-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2.75rem, 6vw, 6rem); align-items: center; }
@@ -840,7 +848,7 @@ input:user-invalid, textarea:user-invalid { border-color: var(--berry); }
 }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--deep); color: var(--on-dark-muted); }
+.site-footer { background: var(--noise-black); color: var(--on-dark-muted); } /* noisy black, like the main site's nav */
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 3rem; padding-block: clamp(3.75rem, 2.5rem + 3.5vw, 5.5rem) 3rem; }
 .footer-brand { display: grid; gap: 1.25rem; align-content: start; }
 .footer-brand .logo { width: 210px; color: var(--white); }
@@ -857,4 +865,121 @@ input:user-invalid, textarea:user-invalid { border-color: var(--berry); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* =====================================================================
+   Main site: burgundy instead of teal, and noisy black instead of white.
+   Every page but the Awards page (body.weird keeps its own colours).
+   ===================================================================== */
+body:not(.weird) {
+  color-scheme: dark;
+  /* burgundy leads; a darker teal is the accent (links, labels, gradients) */
+  --deep:   #3a0a1c;   /* dark burgundy: footer, colour bar */
+  --teal:   #1a8f8f;   /* darker teal: links and accents, readable on black */
+  --glow-teal: #3fb0a8;   /* teal on the dark heroes and for hovers */
+  --glow-rose: #2fa39b;   /* the old pink accents turn teal too */
+  --tint-teal:  #2b0f1a;
+  --tint-berry: #3a0d1f;
+  /* the light paper becomes noisy black, so its text turns light */
+  --paper:   #0a0809;
+  --surface: #151012;   /* cards */
+  --navy:    #faf7f2;   /* headings and labels */
+  --ink:     #efebe6;   /* body text: off-white, no pink */
+  --muted:   #d9d4ce;   /* secondary text: a slightly softer off-white */
+  --line:    rgb(255 255 255 / 0.12);
+  --on-dark:       #f6f2ed;
+  --on-dark-muted: #e0dbd5;
+  /* gradients built from the colours above are re-declared so they pick up the new values */
+  --spectrum: linear-gradient(90deg, var(--deep) 0%, var(--teal) 34%, var(--burgundy) 70%, var(--berry) 100%);
+  --spectrum-light: linear-gradient(90deg, var(--glow-teal), var(--glow-blush) 50%, var(--glow-rose));
+  --grad-dark:
+    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--burgundy) 70%, transparent), transparent 65%),
+    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, #0d7377 45%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--wine), #1a0a12 55%, #04232b);   /* the Awards recap gradient, teal glow and all */
+  --noise-black-lift: linear-gradient(rgb(17 13 15 / 0.9), rgb(17 13 15 / 0.9)), var(--film) 0 0 / 200px, #110d0f;
+  background: var(--noise-black);
+}
+body:not(.weird) .bg-paper { background: var(--noise-black); }
+body:not(.weird) .bg-surface { background: var(--noise-black-lift); }
+
+/* things that used navy as a fill: now burgundy */
+body:not(.weird) .btn-navy { --btn-bg: var(--burgundy); }
+body:not(.weird) .btn-outline {
+  --btn-bg: var(--surface); --btn-top: color-mix(in srgb, var(--surface) 70%, #fff 6%);
+  --btn-fg: var(--navy); --btn-ring: color-mix(in srgb, var(--teal) 70%, transparent); --btn-glow: transparent;
+}
+body:not(.weird) .btn-outline:hover { --btn-bg: var(--burgundy); --btn-top: color-mix(in srgb, var(--burgundy) 80%, #fff); --btn-ring: transparent; --btn-glow: color-mix(in srgb, var(--burgundy) 50%, transparent); }
+body:not(.weird) .tier-featured { background: linear-gradient(160deg, var(--burgundy), var(--wine)); border-color: color-mix(in srgb, var(--burgundy) 70%, #fff 10%); }
+body:not(.weird) .photo { background: var(--deep); }
+body:not(.weird) .photo figcaption { background: linear-gradient(transparent, rgb(20 6 12 / 0.85)); }
+body:not(.weird) .dir-chip[aria-pressed="true"], body:not(.weird) .dir-thumb {
+  background: linear-gradient(color-mix(in srgb, var(--burgundy) 82%, #fff), var(--burgundy));
+  box-shadow: inset 0 1px 0 #ffffff4d, inset 0 -2px 0 #0003, 0 1px 2px #0005, 0 6px 16px -6px color-mix(in srgb, var(--burgundy) 60%, transparent);
+}
+body:not(.weird) .dir-card:hover { box-shadow: 0 22px 44px -30px rgb(0 0 0 / 0.8); }
+body:not(.weird) .checklist li:nth-child(5n+1) { --sw: var(--glow-teal); }
+body:not(.weird) .checklist li:nth-child(5n+2) { --sw: var(--glow-blush); }
+body:not(.weird) .checklist li:nth-child(5n+4) { --sw: var(--berry); }
+body:not(.weird) .checklist li:nth-child(5n+5) { --sw: #0d7377; }
+
+/* forms on black */
+body:not(.weird) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23faf7f2' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); }
+body:not(.weird) input:hover, body:not(.weird) select:hover, body:not(.weird) textarea:hover { border-color: rgb(255 255 255 / 0.3); }
+body:not(.weird) .form-status[data-state="error"] { color: #ff9f94; }
+body:not(.weird) .copy-btn {
+  background: linear-gradient(color-mix(in srgb, var(--surface) 80%, #fff 8%), var(--surface));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -2px 0 #0004, 0 1px 2px #0006;
+}
+body:not(.weird) .skip-link { color: var(--wine); }
+
+/* the homepage ticket's glass takes a burgundy tint */
+body:not(.weird) .ticket::after {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 38%, rgb(255 255 255 / 0.02) 70%, rgb(255 255 255 / 0.06)),
+    rgb(40 8 20 / 0.3);
+}
+
+/* raspberry text is too dark on black: role labels take the teal accent; hovers turn champagne */
+body:not(.weird) .member-role { color: var(--teal); }
+/* :where() keeps these as light as the rules they replace, so buttons and nav links keep their own hovers */
+:where(body:not(.weird)) a:hover { color: var(--glow-blush); }
+:where(body:not(.weird)) .link-list-light a:hover, :where(body:not(.weird)) .dir-more:hover,
+:where(body:not(.weird)) .dir-facts a:hover, :where(body:not(.weird)) .dir-reset:hover { color: var(--glow-blush); }
+body:not(.weird) .link-list-light svg, body:not(.weird) .faq summary::after { color: var(--glow-rose); }
+
+/* the nav bar, its phone menu and the strip under a phone's notch: noisy black too */
+body:not(.weird)::before { background: #0a0809; }
+body:not(.weird) .site-header { background: var(--noise-black); }
+@media (max-width: 880px) { body:not(.weird) .nav { background: var(--noise-black); } }
+
+/* Buttons, arrow links and hovers take the champagne at the centre of the colour bar
+   (--glow-blush), with dark burgundy lettering on the buttons (navy-role buttons stay burgundy) */
+body:not(.weird) { --ink-on-champagne: #2a0a16; --champagne-deep: #ecb59a; --champagne-light: #ffe6d9; }
+body:not(.weird) .btn:not(.btn-navy):not(.btn-outline) {
+  --btn-bg: var(--glow-blush); --btn-top: color-mix(in srgb, var(--glow-blush) 70%, #fff); --btn-fg: var(--ink-on-champagne);
+  --btn-glow: color-mix(in srgb, var(--glow-blush) 40%, transparent);
+}
+body:not(.weird) .btn:not(.btn-navy):not(.btn-outline):hover { --btn-bg: var(--champagne-deep); --btn-top: color-mix(in srgb, var(--champagne-deep) 75%, #fff); color: var(--ink-on-champagne); }
+body:not(.weird) .site-header .nav .btn { --btn-glow: transparent; }
+body:not(.weird) .btn-outline { --btn-ring: color-mix(in srgb, var(--glow-blush) 75%, transparent); }
+body:not(.weird) .btn-outline:hover { --btn-bg: var(--glow-blush); --btn-top: color-mix(in srgb, var(--glow-blush) 70%, #fff); --btn-ring: transparent; --btn-glow: color-mix(in srgb, var(--glow-blush) 40%, transparent); color: var(--ink-on-champagne); }
+body:not(.weird) .badge { background: var(--glow-blush); color: var(--ink-on-champagne); }
+/* arrow links ("2027 Ad Awards entries", "More about the chapter" ...): off-white, champagne on hover */
+body:not(.weird) .link-arrow, body:not(.weird) .dark .link-arrow { color: var(--navy); }
+body:not(.weird) .link-arrow:hover, body:not(.weird) .dark .link-arrow:hover { color: var(--glow-blush); }
+
+/* homepage hero: the teal glow reaches much further in from the bottom left; a darker,
+   neutral wash (below) sits over the gradient and photo without hiding the teal */
+body:not(.weird) .hero:not(.page-hero) {
+  background:
+    radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--burgundy) 70%, transparent), transparent 65%),
+    radial-gradient(95% 120% at 0% 100%, color-mix(in srgb, #0d7377 72%, transparent), transparent 74%),
+    linear-gradient(160deg, var(--wine), #1a0a12 55%, #04232b);
+}
+/* every page header (with or without a photo) takes the same darker wash */
+body:not(.weird) .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(rgb(8 3 6 / 0.4), rgb(8 3 6 / 0.4)),
+    linear-gradient(100deg, rgb(8 3 6 / 0.5) 0%, rgb(8 3 6 / 0.22) 55%, transparent 100%);
 }
