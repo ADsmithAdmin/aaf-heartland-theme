@@ -155,14 +155,14 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 			</div>
 			<?php endif; ?>
 
-			<div class="cta-strip dir-cta">
+			<div class="cta-strip cta-strip-plain dir-cta">
 				<div>
 					<h2 class="h2" style="font-size: var(--step-2); line-height: 1.05">Want your name in here?</h2>
 					<p style="color: var(--muted)">Join AAF Heartland, then send the board your logo or headshot, a short profile and how people should reach you. Already listed? Send us any changes.</p>
 				</div>
 				<div class="btn-row">
 					<a class="btn" href="<?php echo esc_url( home_url( '/#membership' ) ); ?>">Become a member <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-					<a class="btn btn-outline" href="<?php echo esc_attr( $aaf_update ); ?>">Update my listing</a>
+					<a class="link-arrow" href="<?php echo esc_attr( $aaf_update ); ?>">Update my listing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
 				</div>
 			</div>
 		</div>
