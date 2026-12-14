@@ -806,14 +806,6 @@ a.logo-tile:hover { border-color: var(--teal); transform: translateY(-2px); }
    Cards share the tier cards' paper-white surface; corporate cards wear the press
    spectrum along the top edge, and the tier shows as a coloured dot. Long profiles
    are clipped to five lines with a fade until "Read more". */
-.dir-tally { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.dir-tally li {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.5rem 0.95rem; border-radius: 999px;
-  background: var(--on-dark-fill); border: 1px solid var(--on-dark-line);
-  font: 500 0.76rem/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted);
-}
-.dir-tally strong { font: 800 1.2rem/0.8 var(--f-display); letter-spacing: 0; color: var(--white); }
 
 .section.dir { padding-top: clamp(3rem, 2.25rem + 3vw, 5rem); }
 .dir-tools {

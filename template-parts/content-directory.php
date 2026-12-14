@@ -22,15 +22,6 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 			<div class="hero-copy rise" style="max-width: 860px">
 				<h1 id="page-title" class="display h1-page">Member <span class="grad-text">directory.</span></h1>
 				<p class="lead">The agencies, studios, freelancers and students behind the work in Southwest Missouri, Southeast Kansas and the Ozarks. Find a partner, hire local talent or just say hello.</p>
-				<?php if ( $aaf_total ) : ?>
-				<ul class="dir-tally" aria-label="Members by level">
-					<?php foreach ( $aaf_levels as $aaf_slug => $aaf_level ) : ?>
-						<?php if ( $aaf_groups[ $aaf_slug ] ) : ?>
-					<li><strong><?php echo esc_html( count( $aaf_groups[ $aaf_slug ] ) ); ?></strong> <?php echo esc_html( strtolower( $aaf_level['label'] ) ); ?></li>
-						<?php endif; ?>
-					<?php endforeach; ?>
-				</ul>
-				<?php endif; ?>
 			</div>
 		</div>
 		<div class="colorbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
