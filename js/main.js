@@ -20,6 +20,55 @@
     });
   }
 
+  /* Counters: <span data-count>6,500+</span> counts up from zero when it scrolls into
+     view, slowing as it nears the total. Keeps any prefix/suffix ("~", "+") and commas.
+     The final figure stays in the page (screen readers, no-JS, reduced motion). */
+  var counters = document.querySelectorAll("[data-count]");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (counters.length && !still && "IntersectionObserver" in window) {
+    var easeOut = function (t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
+    var runCount = function (el, delay) {
+      var c = el._count;
+      var start = null;
+      var step = function (now) {
+        if (start === null) start = now + delay;
+        var t = Math.max(0, (now - start) / c.ms);
+        var v = Math.round(c.to * easeOut(t));
+        c.live.textContent = c.pre + (c.commas ? v.toLocaleString("en-US") : String(v)) + c.post;
+        if (t < 1) requestAnimationFrame(step);
+        else { el.classList.remove("is-counting"); c.live.remove(); }
+      };
+      requestAnimationFrame(step);
+    };
+    var countIO = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        countIO.unobserve(e.target);
+        runCount(e.target, n++ * 110);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) {
+      var text = el.textContent.trim();
+      var m = text.match(/^(\D*)([\d,]+)(\D*)$/);
+      if (!m) return;
+      var to = parseInt(m[2].replace(/,/g, ""), 10);
+      var finalEl = document.createElement("span");
+      finalEl.className = "count-final";
+      finalEl.textContent = text;
+      var live = document.createElement("span");
+      live.className = "count-live";
+      live.setAttribute("aria-hidden", "true");
+      live.textContent = m[1] + "0" + m[3];
+      el.textContent = "";
+      el.append(finalEl, live);
+      el.classList.add("is-counting");
+      // bigger totals run a little longer, all between about 1.6 and 2.6 seconds
+      el._count = { to: to, pre: m[1], post: m[3], commas: m[2].indexOf(",") > -1, live: live, ms: 1600 + Math.min(1000, Math.log10(to + 1) * 220) };
+      countIO.observe(el);
+    });
+  }
+
   /* Awards-night countdown: <p data-countdown="ISO date"><strong>96</strong> days to showtime</p> */
   document.querySelectorAll("[data-countdown]").forEach(function (el) {
     var target = new Date(el.getAttribute("data-countdown")).getTime();

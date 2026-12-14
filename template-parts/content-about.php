@@ -45,13 +45,17 @@ if ( ! defined( 'ABSPATH' ) ) {
           <h2 id="national-title" class="h2">Backed by the nation's oldest advertising trade association.</h2>
           <p class="lead">Headquartered in Washington, D.C., the AAF is the only association that represents every part of the advertising industry. It protects and promotes advertising through a national grassroots network of advertisers, agencies, media companies, local clubs and college chapters.</p>
         </div>
-        <div class="stats">
-          <div class="stat"><span class="num">~200</span><span class="label">local federations nationwide, including ours</span></div>
-          <div class="stat"><span class="num">40,000</span><span class="label">advertising professionals in the local network</span></div>
-          <div class="stat"><span class="num">~100</span><span class="label">corporate members: leading advertisers, agencies and media companies</span></div>
-          <div class="stat"><span class="num">200+</span><span class="label">AAF college chapters</span></div>
-          <div class="stat"><span class="num">6,500+</span><span class="label">student members</span></div>
-          <div class="stat"><span class="num">15</span><span class="label">regional districts</span></div>
+        <!-- The network in numbers: one lead figure, the rest as a ledger. Each counts up
+             from zero when it scrolls into view (main.js); the real figures are in the markup. -->
+        <div class="tally">
+          <p class="tally-hero"><span class="num" data-count>40,000</span> <span class="label">advertising professionals in the local network</span></p>
+          <ul class="tally-list">
+            <li><span class="num" data-count>~200</span> <span class="label">local federations nationwide, including ours</span></li>
+            <li><span class="num" data-count>~100</span> <span class="label">corporate members: leading advertisers, agencies and media companies</span></li>
+            <li><span class="num" data-count>200+</span> <span class="label">AAF college chapters</span></li>
+            <li><span class="num" data-count>6,500+</span> <span class="label">student members</span></li>
+            <li><span class="num" data-count>15</span> <span class="label">regional districts</span></li>
+          </ul>
         </div>
         <p class="tier-note">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.5v.01"/></svg>
