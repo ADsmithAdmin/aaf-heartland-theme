@@ -355,16 +355,22 @@
   background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 0.22), transparent 60%); mix-blend-mode: screen; animation: flicker 3.2s steps(1) infinite; }
 
 /* the ticket */
-.ticket-w-wrap { position: relative; z-index: 7; display: grid; justify-items: center; }
-.ticket-w {
+.ticket-w-wrap {
+  position: relative; z-index: 7; display: grid; justify-items: center;
+  --ticket-shadow: drop-shadow(0 2px 0 #e8d7b4) drop-shadow(0 26px 24px rgb(40 50 90 / 0.3)) drop-shadow(0 8px 10px rgb(40 50 90 / 0.16));
+}
+/* the ticket, and the layer that takes over its stub when it tears (below): the same box */
+.ticket-w, .ticket-tear {
   --stub: clamp(118px, 18%, 190px);
-  --tear: 0;   /* 0 → 1, set by js/awards.js as you scroll down through this section */
+  grid-area: 1 / 1;
   position: relative; width: min(820px, 100%);
   display: grid; grid-template-columns: minmax(0, 1fr) var(--stub);
   color: var(--w-ink);
   rotate: -2deg;
+}
+.ticket-w {
   /* drop-shadow follows each half's cut edge, so the shadow tears along with the paper */
-  filter: drop-shadow(0 2px 0 #e8d7b4) drop-shadow(0 26px 24px rgb(40 50 90 / 0.3)) drop-shadow(0 8px 10px rgb(40 50 90 / 0.16));
+  filter: var(--ticket-shadow);
 }
 /* Each half carries its own paper and its own cut: a notch at the top and bottom of the
    perforation, plus a column of half-holes along it. Side by side the half-holes form a
@@ -403,10 +409,32 @@
   background:
     repeating-linear-gradient(135deg, transparent 0 10px, rgb(212 23 45 / 0.06) 10px 20px),
     linear-gradient(160deg, #fbf4e4, #f3e5c8);
-  /* hinged at the bottom of the perforation: the top peels away first */
-  transform-origin: 0 100%;
-  rotate: calc(var(--tear) * 5deg);
+  position: relative;
 }
+/* The tear (js/awards.js) clips the stub below the rip and cuts its pulled corner away;
+   this is that corner curled back: the paper's underside, folded over it. */
+.ticket-stub::after {
+  content: ""; position: absolute; right: 0; top: 0;
+  width: var(--curl, 0px); height: var(--curl, 0px); pointer-events: none;
+  background: linear-gradient(225deg, transparent 50%, #c9b083 50%, #fbf4e6 58%, #f1e5cc);
+}
+/* The tear (js/awards.js) swaps the stub for copies laid exactly over it: the part still
+   attached (.tear-rest), clipped below the rip, and the torn part (.tear-flap), clipped
+   above it. The torn part leans away about the point where it is still attached, so the
+   gap opens from the top down; once it is loose it drops and settles askew. Their paper
+   lies above the ticket and their shadow beneath it, so, as with the one shadow under the
+   whole ticket, no shadow falls on paper and the perforation holes stay evenly shaded. */
+.ticket-w.is-torn > .ticket-stub { visibility: hidden; }
+.ticket-tear { pointer-events: none; }
+.tear-part { grid-area: 1 / 2; position: relative; }
+.tear-ink { height: 100%; }
+/* each copy reaches 1px under the ticket's edge, its holes still centred on the perforation,
+   so the two edges meet without a hairline showing between the holes */
+.tear-ink > .ticket-stub { height: 100%; margin-left: -1px; border-left: 1px solid transparent; --edge: 1px; }
+.tear-shadow .tear-ink { filter: var(--ticket-shadow); }
+.tear-paper .tear-ink { filter: drop-shadow(0 0 0 transparent); }   /* draws its text exactly as inside the ticket */
+/* while the torn part moves, it is drawn once, shadow and all, then only slid and turned */
+.ticket-tear.is-moving .tear-flap { will-change: transform; }
 .stub-text { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-goth); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.74rem; color: var(--w-ink); }
 .stub-script { font-family: var(--f-script); color: var(--w-gold-deep); font-size: 2.1rem; line-height: 0.7; rotate: -8deg; }
 .stub-time { font-family: var(--f-fibra); font-size: 1.5rem; color: var(--w-red); line-height: 1; }
@@ -1031,7 +1059,7 @@
   .thanks { grid-template-columns: minmax(0, 1fr); }
   .t-sched { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
   .t-sched div { grid-template-columns: 1fr auto; align-items: baseline; }
-  .ticket-w { --stub: 92px; rotate: -1deg; }
+  .ticket-w, .ticket-tear { --stub: 92px; rotate: -1deg; }
   .stub-script { font-size: 1.6rem; }
   .stub-time { font-size: 1.15rem; }
   .l-glove { width: 124vw; left: -44vw; bottom: -10px; --z: 2; }

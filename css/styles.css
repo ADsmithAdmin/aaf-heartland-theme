@@ -66,6 +66,18 @@
   --film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* film grain under a near-black veil: black that is not flat (nav, sections, footer) */
   --noise-black: linear-gradient(rgb(10 8 9 / 0.9), rgb(10 8 9 / 0.9)), var(--film) 0 0 / 200px, #0a0809;
+  /* the gradient of the middle "a" of the AAF Heartland logo (cyan, navy, purple, plum, red);
+     the logo's navy, purple and plum are lifted just enough to read on dark grounds */
+  --g-cyan: #21b8de; --g-navy: #3971c4; --g-purple: #965d9f; --g-plum: #be496a; --g-red: #e02931;
+  --shimmer-static: linear-gradient(90deg, var(--g-cyan), var(--g-navy) 25%, var(--g-purple) 50%, var(--g-plum) 75%, var(--g-red));
+  /* twice as wide as what it fills and holding two identical cycles (cyan to red and back), so
+     sliding it by one width (grad-flow) loops with no visible seam */
+  --shimmer: linear-gradient(90deg,
+    var(--g-cyan) 0%, var(--g-navy) 6.25%, var(--g-purple) 12.5%, var(--g-plum) 18.75%, var(--g-red) 25%,
+    var(--g-plum) 31.25%, var(--g-purple) 37.5%, var(--g-navy) 43.75%,
+    var(--g-cyan) 50%, var(--g-navy) 56.25%, var(--g-purple) 62.5%, var(--g-plum) 68.75%, var(--g-red) 75%,
+    var(--g-plum) 81.25%, var(--g-purple) 87.5%, var(--g-navy) 93.75%,
+    var(--g-cyan) 100%);
   --radius: 14px;
   --wrap: 1180px;
   --gutter: 20px;
@@ -135,28 +147,17 @@ main :focus-visible { outline-color: var(--burgundy); }
 .prose { max-width: 65ch; display: grid; gap: 1.4rem; color: var(--muted); }
 .prose strong { color: var(--ink); }
 
-/* Headline highlight in the gradient of the middle "a" of the AAF Heartland logo: cyan,
-   navy, purple, plum, red. The logo's navy, purple and plum are lifted just enough to read
-   on the dark hero (3:1); its cyan and red are used as they are. */
+/* Headline highlight in the logo's gradient (--shimmer); still for reduced-motion users */
 .grad-text {
-  --g-cyan: #21b8de; --g-navy: #3971c4; --g-purple: #965d9f; --g-plum: #be496a; --g-red: #e02931;
-  background: linear-gradient(90deg, var(--g-cyan), var(--g-navy) 25%, var(--g-purple) 50%, var(--g-plum) 75%, var(--g-red));
+  background: var(--shimmer-static);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* The gradient flows continuously, cyan to red and back. The image is twice the word's
-   width and holds two identical cycles, so sliding it by one width loops with no visible
-   seam. Static for reduced-motion users. */
 @media (prefers-reduced-motion: no-preference) {
   .grad-text {
-    background-image: linear-gradient(90deg,
-      var(--g-cyan) 0%, var(--g-navy) 6.25%, var(--g-purple) 12.5%, var(--g-plum) 18.75%, var(--g-red) 25%,
-      var(--g-plum) 31.25%, var(--g-purple) 37.5%, var(--g-navy) 43.75%,
-      var(--g-cyan) 50%, var(--g-navy) 56.25%, var(--g-purple) 62.5%, var(--g-plum) 68.75%, var(--g-red) 75%,
-      var(--g-plum) 81.25%, var(--g-purple) 87.5%, var(--g-navy) 93.75%,
-      var(--g-cyan) 100%);
+    background-image: var(--shimmer);
     background-size: 200% 100%;
     animation: grad-flow 5s linear infinite;
   }
@@ -997,4 +998,26 @@ body:not(.weird) .hero::after {
   background:
     linear-gradient(rgb(8 3 6 / 0.4), rgb(8 3 6 / 0.4)),
     linear-gradient(100deg, rgb(8 3 6 / 0.5) 0%, rgb(8 3 6 / 0.22) 55%, transparent 100%);
+}
+
+/* Header logo, every page: the middle "a" shimmers in the logo's gradient, like the hero's
+   "ADVERTISING". The logo keeps its colour with a gap over that letter (18.6%-38.2% of its
+   width); the gradient fills only that slot, and the logo's own mask cuts it to the letter. */
+.site-header .logo {
+  position: relative;
+  background: linear-gradient(90deg, currentColor 18.6%, transparent 18.6% 38.2%, currentColor 38.2%);
+}
+.site-header .logo::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 18.6%; width: 19.6%;
+  background: var(--shimmer-static);
+}
+/* the gradient image is four letters wide and holds two cycles, so the letter shows about half
+   a cycle at a time (cyan to red, as in the logo); sliding it by two-thirds of its travel moves
+   exactly one cycle, so the loop has no seam */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .logo::after { background: var(--shimmer) 0 0 / 400% 100%; animation: logo-flow 5s linear infinite; }
+  @keyframes logo-flow {
+    from { background-position: 66.667% 50%; }
+    to   { background-position: 0% 50%; }
+  }
 }
