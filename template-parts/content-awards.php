@@ -53,7 +53,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     <!-- 2. Save the date: a ticket on the horizon between two skies -->
     <section id="date" class="w-sec w-date w-grain" data-parallax aria-labelledby="date-title">
-      <div class="layer l-moon2" data-depth="0.6" aria-hidden="true"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/sugar.webp' ) ); ?>" alt="" width="265" height="259"></div>
       <div class="layer l-cow" data-depth="0.35" aria-hidden="true"><div class="bob"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/cow-shadow.webp' ) ); ?>" alt="" width="582" height="891"><img class="puff" src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627"></div></div>
       <div class="layer l-sky1" data-depth="0.4" aria-hidden="true"><img src="<?php echo esc_url( aaf_asset( 'assets/weird/cloud.webp' ) ); ?>" alt="" width="1000" height="627"></div>
       <div class="layer l-tv" data-depth="-0.3" aria-hidden="true">

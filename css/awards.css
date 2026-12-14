@@ -350,8 +350,6 @@
 .l-cow     { top: 6%; right: 4%; width: clamp(150px, 17vw, 260px); --z: 3; }
 .l-cow .bob { animation: bob 5.5s ease-in-out infinite alternate; position: relative; }
 .l-cow .puff { position: absolute; max-width: none; width: 170%; left: -38%; bottom: -16%; animation: drift 18s ease-in-out infinite alternate; }
-.l-moon2   { top: 9%; left: 7%; width: clamp(70px, 8vw, 120px); --z: 2; }
-.l-moon2 img { animation: spin 90s linear infinite; border-radius: 50%; }
 .l-sky1    { --w: clamp(260px, 32vw, 520px); bottom: 14%; left: calc(var(--w) * -0.11); width: var(--w); --z: 2; opacity: 0.95; }
 .l-sky1 img { transform: scaleX(-1); } /* flipped: the cloud's soft, faded side (11% of its width) ends right at the screen edge */
 .l-sky1 img { animation: drift 40s ease-in-out infinite alternate; }

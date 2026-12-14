@@ -286,6 +286,8 @@ body::before {
   background: var(--spectrum-light); border-radius: 2px;
 }
 .nav .btn { margin-left: 0.6rem; }
+/* No glow in the header: it reached past the bar onto the page and shifted on hover and press */
+.site-header .nav .btn { --btn-glow: transparent; }
 
 .nav-toggle {
   display: none;
