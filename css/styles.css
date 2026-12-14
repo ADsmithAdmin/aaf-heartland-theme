@@ -584,13 +584,20 @@ body::before {
 .cta-strip > div { display: grid; gap: 0.6rem; max-width: 640px; min-width: 0; }
 
 /* ---------- Stats ---------- */
-/* The network in numbers: three across, no rules or boxes, just the figures. They
+/* The network in numbers: three across in one roomy rounded card (the same white,
+   hairline and corners as the site's other big cards), no rules between them. They
    count up when they scroll into view (main.js). */
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: clamp(2rem, 1.2rem + 2.5vw, 3.25rem); margin-top: clamp(0.5rem, 2vw, 1.5rem); }
-.stat { display: grid; gap: 0.55rem; align-content: start; min-width: 0; }
+.stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(2rem, 1rem + 4vw, 5rem); row-gap: clamp(2.75rem, 1.75rem + 3vw, 4.25rem);
+  margin-top: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  padding: clamp(2.25rem, 1.25rem + 4vw, 4.75rem) clamp(1.75rem, 0.75rem + 4.5vw, 5.25rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+}
+.stat { display: grid; gap: 0.9rem; align-content: start; min-width: 0; }
 .stat .num { font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 2.2rem + 2.6vw, 4.5rem); line-height: 0.9; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat .label { max-width: 22em; font-size: 0.95rem; line-height: 1.45; color: var(--muted); text-wrap: balance; }
-@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .stats { grid-template-columns: minmax(0, 1fr); } }
 /* while counting, the final figure holds the space (invisibly, still read by screen
    readers) and the running count sits on top of it, so nothing shifts */
