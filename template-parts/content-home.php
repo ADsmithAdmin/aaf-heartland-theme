@@ -194,7 +194,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <!-- Sponsor CTA -->
     <section class="section-tight bg-paper" aria-labelledby="sponsor-cta-title">
       <div class="wrap">
-        <div class="cta-strip cta-strip-plain">
+        <div class="cta-strip">
           <div>
             <h2 id="sponsor-cta-title" class="h3" style="font-size: var(--step-2); color: var(--navy)">Put your brand in front of the region's creative community.</h2>
             <p style="color: var(--muted)">Awards sponsors get event tickets, logo placement on screen and online, and recognition throughout the night.</p>

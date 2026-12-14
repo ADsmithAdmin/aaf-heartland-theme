@@ -155,7 +155,7 @@ $aaf_update = 'mailto:' . antispambot( aaf_email() ) . '?subject=' . rawurlencod
 			</div>
 			<?php endif; ?>
 
-			<div class="cta-strip cta-strip-plain dir-cta">
+			<div class="cta-strip dir-cta">
 				<div>
 					<h2 class="h2" style="font-size: var(--step-2); line-height: 1.05">Want your name in here?</h2>
 					<p style="color: var(--muted)">Join AAF Heartland, then send the board your logo or headshot, a short profile and how people should reach you. Already listed? Send us any changes.</p>

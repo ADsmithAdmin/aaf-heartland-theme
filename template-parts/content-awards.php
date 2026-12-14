@@ -135,13 +135,16 @@ if ( ! defined( 'ABSPATH' ) ) {
       </div>
     </section>
 
-    <!-- 4. Rules, taped to the page -->
+    <!-- 4. Rules: the two rule books -->
     <section id="rules" class="w-sec w-rules w-torn w-grain w-grain-light" data-parallax aria-labelledby="rules-title">
       <div class="w-wrap grid">
         <div class="rules-fig">
         <div class="w-head" data-reveal>
           <h2 id="rules-title" class="w-h2">New rules for a new season.</h2>
           <p class="w-lead">Review the rules before you prepare your entries. Pay close attention to the new rules on AI-generated content.</p>
+<?php if ( aaf_entries_open() ) : ?>
+          <div class="btn-row enter-row"><?php aaf_entry_buttons( 'btn btn-book btn-book-pro', 'btn btn-book btn-book-stu' ); ?></div>
+<?php endif; ?>
         </div>
         <!-- The flower-headed woman from poster four. Her cut-off side runs off the left
              edge of the screen; her shoes sink into the torn paper at the bottom. -->
@@ -150,27 +153,25 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
         </div>
         <div class="rules-docs" data-reveal style="--rd: 0.15s">
-          <div class="docs-w">
-            <a class="doc-w" href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">
-              <span class="stamp" aria-hidden="true">PDF</span>
-              <span class="t">Professional rules</span>
-              <span class="s">2026–2027 season</span>
-              <span class="dl">Download <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg></span>
+          <div class="books">
+            <a class="book book-pro" href="<?php echo esc_url( aaf_opt( 'rules_pro_pdf' ) ); ?>" target="_blank" rel="noopener">
+              <span class="book-cover">
+                <span class="book-kicker">2026–27 season</span>
+                <span class="book-title">Professional <span>rules</span></span>
+                <span class="book-mark" aria-hidden="true">✦</span>
+                <span class="book-dl"><span class="dl-word">Download</span> PDF</span>
+              </span>
             </a>
-            <a class="doc-w" href="<?php echo esc_url( aaf_opt( 'rules_student_pdf' ) ); ?>" target="_blank" rel="noopener">
-              <span class="stamp" aria-hidden="true">PDF</span>
-              <span class="t">Student rules</span>
-              <span class="s">2026–2027 season</span>
-              <span class="dl">Download <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg></span>
+            <a class="book book-stu" href="<?php echo esc_url( aaf_opt( 'rules_student_pdf' ) ); ?>" target="_blank" rel="noopener">
+              <span class="book-cover">
+                <span class="book-kicker">2026–27 season</span>
+                <span class="book-title">Student <span>rules</span></span>
+                <span class="book-mark" aria-hidden="true">✦</span>
+                <span class="book-dl"><span class="dl-word">Download</span> PDF</span>
+              </span>
             </a>
           </div>
-<?php if ( aaf_entries_open() ) : ?>
-          <div class="btn-row enter-row"><?php aaf_entry_buttons( 'btn btn-red', 'btn btn-red' ); ?></div>
-<?php endif; ?>
-          <p class="note">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.5v.01"/></svg>
-            <span><?php echo aaf_entries_open() ? 'Entries are open.' : "Entries aren't open yet."; ?> Members get discounted entry fees, so <a href="<?php echo esc_url( home_url( '/#membership' ) ); ?>">join or renew</a> before you enter.</span>
-          </p>
+          <p class="rules-note"><span class="star" aria-hidden="true">✦</span><span><?php echo aaf_entries_open() ? 'Entries are open.' : "Entries aren't open yet."; ?> Members get discounted entry fees, so <a href="<?php echo esc_url( home_url( '/#membership' ) ); ?>">join or renew</a> before you enter.</span></p>
         </div>
       </div>
     </section>
@@ -268,9 +269,9 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="thanks" data-reveal>
           <h2 id="thanks-title"><span class="thanks-hl">Thank you</span> to our 2026 sponsors</h2>
           <ul class="logos" aria-labelledby="thanks-title">
-            <li><a class="logo-w" href="https://www.pittstate.edu/graphics/index.html" target="_blank" rel="noopener"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/pitt-state-graphic-communications.webp' ) ); ?>" alt="Pittsburg State University Graphic Communications" width="324" height="324" loading="lazy"></a></li>
-            <li><a class="logo-w" href="https://downstreamcasino.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/downstream-casino-resort.jpg' ) ); ?>" alt="Downstream Casino Resort" width="300" height="300" loading="lazy"></a></li>
-            <li><span class="logo-w"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/revel.png' ) ); ?>" alt="Revel" width="598" height="599" loading="lazy"></span></li>
+            <li><a class="logo-w" href="https://www.pittstate.edu/graphics/index.html" target="_blank" rel="noopener" style="--lw: 100%"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/pitt-state-graphic-communications.webp' ) ); ?>" alt="Pittsburg State University Graphic Communications" width="324" height="324" loading="lazy"></a></li>
+            <li><a class="logo-w" href="https://downstreamcasino.com/" target="_blank" rel="noopener" style="--lw: 77%"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/downstream-casino-resort.jpg' ) ); ?>" alt="Downstream Casino Resort" width="300" height="300" loading="lazy"></a></li>
+            <li><a class="logo-w" href="https://www.reveladvertising.com/" target="_blank" rel="noopener" style="--lw: 94%"><img src="<?php echo esc_url( aaf_asset( 'assets/sponsors/revel.png' ) ); ?>" alt="Revel" width="598" height="599" loading="lazy"></a></li>
           </ul>
         </div>
 
