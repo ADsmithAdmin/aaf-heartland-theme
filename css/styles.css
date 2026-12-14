@@ -584,8 +584,7 @@ body::before {
 }
 .cta-strip::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--spectrum); }
 .cta-strip-plain::before { content: none; } /* Home page and directory: no colour bar */
-.cta-strip .btn-row { column-gap: 1.5rem; } /* a text link beside a button needs a little more room */
-.cta-strip .btn-row .link-arrow { min-height: 48px; }
+.cta-strip > .btn-row { justify-items: center; gap: 1rem; } /* (a grid here) a button with its text link centred under it */
 .cta-strip > div { display: grid; gap: 0.85rem; max-width: 640px; min-width: 0; }
 
 /* ---------- Stats ---------- */
