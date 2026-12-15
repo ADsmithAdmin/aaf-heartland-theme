@@ -606,6 +606,9 @@ body::before {
 /* a board member with no photo yet (Board screen in WordPress) shows their initials */
 .member-initials { position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(3.5rem, 2.5rem + 3vw, 5rem)/1 var(--f-display); letter-spacing: 0.02em; color: var(--navy); }
 .member:hover .member-photo::after { opacity: 0; }
+/* phones and tablets: the photo passing the middle of the screen (js/main.js) */
+.member.is-lit .member-photo img { filter: none; }
+.member.is-lit .member-photo::after { opacity: 0; }
 .member-head { display: grid; gap: 0.4rem; }
 .member-name { font-size: 1.3rem; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
 .member-role { font: 500 0.76rem/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--berry); }

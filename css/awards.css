@@ -1104,7 +1104,9 @@
   border-radius: 18px 0 0 18px;
 }
 #date .ht-paper::before {
-  inset: 4px calc(var(--stub) + 5px) 2px 1px;
+  /* stops short of the round notches on the right (15px; 10px on phones), so they are
+     shaded evenly: a box casts no shadow under itself, and its corners showed in them */
+  inset: 4px calc(var(--stub) + 16px) 2px 1px;
   box-shadow: 0 24px 38px rgb(30 40 78 / .26), 0 7px 14px rgb(44 36 43 / .15);
 }
 #date .ht-paper::after {
@@ -1135,6 +1137,7 @@
   filter: blur(12px);
 }
 @media (max-width: 720px) {
+  #date .ht-paper::before { inset: 4px calc(var(--stub) + 11px) 2px 1px; }
   #date .ticket-w.ht-paper {
     --stub: clamp(66px, 20.5vw, 92px);
     --ht-room: clamp(8px, 5vw - 8px, 28px);

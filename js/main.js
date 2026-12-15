@@ -211,4 +211,21 @@
       status.textContent = msg;
     }
   }
+
+  /* Board photos: on screens without hover (phones, tablets), each photo comes into colour
+     as it passes the middle of the screen and greys again once it has gone by, the way it
+     does under the pointer on desktop (css: .member.is-lit). */
+  var members = document.querySelectorAll(".board .member");
+  var noHover = window.matchMedia && window.matchMedia("(hover: none)");
+  if (members.length && noHover && "IntersectionObserver" in window) {
+    var litIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.closest(".member").classList.toggle("is-lit", e.isIntersecting && noHover.matches);
+      });
+    }, { rootMargin: "-40% 0px -40% 0px" });   /* the middle fifth of the screen */
+    Array.prototype.forEach.call(members, function (m) {
+      var photo = m.querySelector(".member-photo");
+      if (photo) litIO.observe(photo);
+    });
+  }
 })();
