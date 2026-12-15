@@ -495,3 +495,105 @@
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+/* Sponsor medals as 3D coins (css: .medal.is-3d). Each one rests turned a little so its
+   reeded edge shows; pointing at (or tapping) its card flicks it round once. It spins on a
+   spring, so it slows, swings a few degrees past and settles, and the light on its faces
+   and edge follows the turn. As it settles it glints. Without scripts, or with reduced
+   motion, the medal keeps its flat look or stays at rest. */
+(function () {
+  "use strict";
+  var medals = document.querySelectorAll(".tier-w .medal");
+  if (!medals.length || !window.CSS || !CSS.supports("transform-style", "preserve-3d")) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var FACETS = 40;                       /* facets around the edge */
+  var REST_X = 10, REST_Y = -22;         /* resting turn, degrees */
+  var RAD = Math.PI / 180;
+  var L = unit([-0.5, -0.6, 1]);         /* light from the upper left, in front */
+  function unit(v) { var n = Math.hypot(v[0], v[1], v[2]); return [v[0] / n, v[1] / n, v[2] / n]; }
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  Array.prototype.forEach.call(medals, function (medal) {
+    var star = medal.querySelector("svg");
+    if (!star) return;
+    var R = medal.offsetWidth / 2;
+    var coin = el("span", "coin"), edge = el("span", "coin-edge"), facets = [], faces = [];
+    medal.style.setProperty("--seg", (2 * Math.PI * R / FACETS + 0.7).toFixed(2) + "px");
+    for (var i = 0; i < FACETS; i++) {
+      var th = 360 * i / FACETS, f = el("i");
+      f.style.transform = "rotateZ(" + th + "deg) translateX(" + (R - 0.5) + "px) rotateY(90deg)";
+      edge.appendChild(f);
+      facets.push({ el: f, c: Math.cos(th * RAD), s: Math.sin(th * RAD), shade: "" });
+    }
+    coin.appendChild(edge);
+    ["coin-back", "coin-front"].forEach(function (name, k) {
+      var face = el("span", "coin-face " + name);
+      face.appendChild(star.cloneNode(true));
+      var shade = el("span", "coin-shade"), sheen = el("span", "coin-sheen");
+      face.appendChild(shade);
+      face.appendChild(sheen);
+      if (k) face.appendChild(el("span", "coin-glint"));
+      coin.appendChild(face);
+      faces.push({ shade: shade, sheen: sheen, z: k ? 1 : -1, last: "" });
+    });
+    star.remove();
+    medal.appendChild(coin);
+    medal.classList.add("is-3d");
+
+    /* light a surface from its normal after the coin's turn: a little darker turned
+       away from the light, a little brighter toward it */
+    function tone(n, lift) {
+      var d = n[0] * L[0] + n[1] * L[1] + n[2] * L[2];
+      var k = 0.45 + 0.75 * Math.max(0, d) - 0.92;
+      return k < 0 ? "rgb(20 12 0 / " + Math.min(0.6, -k * 0.9).toFixed(3) + ")" : "rgb(255 250 230 / " + Math.min(lift, k * 0.8).toFixed(3) + ")";
+    }
+    var phi = 0, vel = 0, spinning = false, glinted = false, last = 0, acc = 0;
+    function pose() {
+      var y = (REST_Y + phi) * RAD, x = REST_X * RAD, cy = Math.cos(y), sy = Math.sin(y), cx = Math.cos(x), sx = Math.sin(x);
+      coin.style.transform = "rotateX(" + REST_X + "deg) rotateY(" + (REST_Y + phi).toFixed(2) + "deg)";
+      /* turn a normal by rotateY then rotateX, as the transform does */
+      function turn(n) { var a = n[0] * cy + n[2] * sy, b = n[1], c = -n[0] * sy + n[2] * cy; return [a, b * cx - c * sx, b * sx + c * cx]; }
+      faces.forEach(function (fc) {
+        var n = turn([0, 0, fc.z]), t = tone(n, 0.45);
+        if (t !== fc.last) { fc.shade.style.setProperty("--shade", t); fc.last = t; }
+        fc.sheen.style.setProperty("--sheen", (100 + 160 * n[0] * fc.z).toFixed(1) + "%");
+      });
+      facets.forEach(function (fa) {
+        var n = turn([fa.c, fa.s, 0]);
+        if (n[2] <= 0) return;   /* facing away: hidden anyway */
+        var t = tone(n, 0.18);
+        if (t !== fa.shade) { fa.el.style.setProperty("--shade", t); fa.shade = t; }
+      });
+      medal.style.setProperty("--sw", Math.max(0.12, Math.abs(Math.cos(y)) * 0.92 + 0.08).toFixed(3));
+    }
+    function step(now) {
+      if (!last) last = now;
+      acc += Math.min(0.05, (now - last) / 1000);
+      last = now;
+      for (; acc >= 1 / 240; acc -= 1 / 240) {   /* a spring toward one full turn */
+        vel += (20.25 * (360 - phi) - 7.02 * vel) / 240;
+        phi += vel / 240;
+      }
+      if (!glinted && phi > 350 && Math.abs(vel) < 60) {   /* glint once, as it settles */
+        glinted = true;
+        medal.classList.add("shine");
+      }
+      if (Math.abs(360 - phi) < 0.3 && Math.abs(vel) < 4) {
+        phi = 0; vel = 0; spinning = false; pose();
+        return;
+      }
+      pose();
+      window.requestAnimationFrame(step);
+    }
+    medal.addEventListener("animationend", function (e) {
+      if (e.animationName === "coin-glint") medal.classList.remove("shine");
+    });
+    medal.closest(".tier-w").addEventListener("pointerenter", function () {
+      if (spinning || reduce.matches) return;
+      spinning = true; glinted = false; phi = 0; vel = 800; last = 0; acc = 0;
+      medal.classList.remove("shine");
+      window.requestAnimationFrame(step);
+    });
+    pose();
+  });
+})();
