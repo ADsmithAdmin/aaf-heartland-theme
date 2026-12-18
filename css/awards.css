@@ -98,14 +98,11 @@
 /* the links share the site's poster capitals (styles.css); here the underline turns red on the paper */
 .weird .site-header .nav a[aria-current="page"]::after { background: var(--w-red); transition: background-color 0.35s ease; }
 .js .weird .site-header:not(.is-stuck):not([data-open]) .nav a[aria-current="page"]::after { background: var(--w-gold); }
-/* "Join AAF": no button, just bolder lettering that shimmers with the home page's
-   gradient (teal, champagne, rose) on the sky, and with deeper shades of the same
-   hues (teal, burgundy, raspberry) on the cream paper, where the light ones vanish. */
+/* "Join AAF": no button, just bolder lettering that shimmers in the logo's gradient,
+   like "advertising" on the home page (--shimmer: cyan, navy, purple, plum, red), on the
+   sky and on the cream paper alike. */
 .weird .site-header .nav .btn {
-  --join: linear-gradient(90deg,
-    var(--glow-teal) 0%, var(--glow-blush) 12.5%, var(--glow-rose) 25%, var(--glow-blush) 37.5%,
-    var(--glow-teal) 50%, var(--glow-blush) 62.5%, var(--glow-rose) 75%, var(--glow-blush) 87.5%,
-    var(--glow-teal) 100%);
+  --join: var(--shimmer);
   position: relative; min-height: 0; margin-left: 0.35rem; padding: 0.7rem 0.85rem; border-radius: 6px;
   font: 800 1.2rem/1 var(--f-display); letter-spacing: 0.05em; text-transform: uppercase;
   background: var(--join) 0 50% / 200% 100%; -webkit-background-clip: text; background-clip: text;
@@ -117,18 +114,16 @@
   background: var(--join) 0 50% / 200% 100%; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .weird .site-header .nav .btn:hover::after, .weird .site-header .nav .btn:focus-visible::after { transform: scaleX(1); }
-.weird .site-header.is-stuck .nav .btn, .weird .site-header[data-open] .nav .btn, html:not(.js) .weird .site-header .nav .btn {
-  --join: linear-gradient(90deg,
-    var(--teal) 0%, var(--burgundy) 12.5%, var(--berry) 25%, var(--burgundy) 37.5%,
-    var(--teal) 50%, var(--burgundy) 62.5%, var(--berry) 75%, var(--burgundy) 87.5%,
-    var(--teal) 100%);
-}
 /* The shimmer: awards.js steps the gradient along 10 times a second. A CSS
    animation would restyle and repaint the header on every frame for as long as the
    page is open, so it only runs when JavaScript is off. The underline follows along. */
 .weird .site-header .nav .btn::after { background-position: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.js) .weird .site-header .nav .btn { animation: grad-flow 5s linear infinite; }
+}
+/* still, as on the home page: the gradient once across */
+@media (prefers-reduced-motion: reduce) {
+  .weird .site-header .nav .btn, .weird .site-header .nav .btn::after { background-image: var(--shimmer-static); background-size: 100% 100%; }
 }
 .weird .site-header .nav-toggle {
   width: 44px; height: 44px; border-radius: 50%; color: currentColor; background: none;
